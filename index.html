@@ -1,0 +1,2156 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>剑入云海 · 万象妖潮</title>
+<style>*{margin:0;touch-action:none;user-select:none}body{background:#080718;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,177.77dvh);cursor:crosshair}aside{display:none}@media(orientation:portrait){aside{display:block;position:absolute;bottom:12%;color:white;font:16px sans-serif}}</style>
+<canvas width=1200 height=675></canvas><aside>请横屏游玩 ↻</aside>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),R=Math.random,S=Math.sin,C=Math.cos,H=Math.hypot,cyan='#8df5db',pink='#ff745d',gold='#ffcf66',white='#fff6ff'
+function box(x,y,w,h,k){g.fillStyle=k;g.fillRect(x,y,w,h)}
+function txt(s,x,y,z,k=white,a='center'){g.fillStyle=k;g.font='900 '+z+'px KaiTi,STKaiti,serif';g.textAlign=a;g.fillText(s,x,y)}
+function line(x,y,u,v,k,w=2){g.strokeStyle=k;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+function dot(x,y,r,k){g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function poly(k,...p){g.fillStyle=k;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.fill()}
+let bg=document.createElement('canvas');bg.width=1200;bg.height=675
+function grad(y,b,...ks){let l=g.createLinearGradient(0,y,0,b);ks.forEach((k,i)=>l.addColorStop(i/(ks.length-1),k));return l}
+const ink='#102f32',paper='#fff5d9',red='#b43d29'
+box(0,0,1200,675,grad(0,640,'#658e8c','#f7e9cf','#b2d1c3'))
+g.shadowBlur=55;g.shadowColor=paper;dot(858,214,151,paper);g.shadowBlur=0
+for(let j=0;j<4;j++){
+let y=410+j*85,k=['#829f97','#577d79','#315958','#14383c'][j]
+g.beginPath();g.moveTo(0,700)
+for(let x=0;x<=1200;x+=3){let h=y-105*Math.abs(S(x/141+j*3.6))-64*S(x/41+j)-29*S(x/19)-R()*9;g.lineTo(x,h)
+if(j>1&&R()<.53){let l=R()*43;for(let i=0;i<4;i++)box(x-2*i,h-l+i*l/4,4*i+1,l/3,k)}}
+g.lineTo(1200,700);g.fillStyle=grad(y-180,y+40,k,j==3?ink:'#d6e5db');g.fill()
+if(j==1)for(let i=0;i<6;i++){let x=1090,h=218+i*23,r=17+i*5;box(x-r*.53,h,r*1.06,32,ink);poly(ink,x-r,h-6,x-r*.6,h-3,x,h-20,x+r*.6,h-3,x+r,h-6,x+r*.6,h+4,x-r*.6,h+4);box(x-2,h+7,4,8,gold)}
+}
+for(let i=0;i<38000;i++)box(R()*1200,R()*675,1.4,1.4,'#112e3220')
+for(let i=0;i<9;i++){let x=545+R()*181,y=85+R()*77;poly(ink,x-12,y-6,x,y,x+12,y-5,x,y+4)}
+bg.getContext('2d').drawImage(c,0,0)
+function sword(x,y,a,z){
+g.save();g.translate(x,y);g.rotate(a);g.scale(z,z)
+poly('#6effe855',-55,0,6,-6,21,0,6,6);poly(white,-11,-2,11,-2,20,0,11,2,-11,2);poly(cyan,-11,0,20,0,-11,3);box(-13,-6,2,12,gold);box(-22,-1,10,2,gold);g.restore()}
+function hero(x,y,a,z=1){
+g.save();g.translate(x,y);g.scale(C(a)<0?-z:z,z)
+if(mode=="home"||path<2)sword(0,19,-.045,1.46)
+poly(ink,-4,0,-13,18,-5,18,0,9,5,17,10,17,5,0)
+poly('#64b5aa',-4,-8,-13,4,-30,13,-11,10,-18,17,9,12,4,-7)
+poly(paper,-4,-9,-14,3,-24,8,-12,6,-15,14,4,10,0,1,9,9,7,-2,4,-8)
+poly('#397775',-3,-8,2,0,-5,11,0,10,4,-1)
+line(-5,0,5,-1,ink,2);line(5,-6,16,-9,paper,2)
+dot(0,-13,5,ink);dot(-1,-19,2.6,ink);line(-4,-17,3,-17,gold,1)
+poly(ink,-4,-15,-12,-9,-25,-10,-35,-6,-20,-8,-11,-6,-2,-11,-10,0,-1,-6,1,-14)
+poly(red,4,-9,-13,-12,-26,-17,-40,-15,-25,-19,-12,-14,4,-11)
+g.restore()}
+
+const TAU=2*Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>H(a.x-b.x,a.y-b.y),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),wrap=a=>Math.atan2(S(a),C(a)),at=(q,a,r)=>({x:q.x+C(a)*r,y:q.y+S(a)*r})
+const realms=['练气','筑基','金丹','元婴'],lands=['听松谷','赤霞岭','落星渡','九霄台']
+const cfg={
+ "version": "2.0-rc1",
+ "xp": {
+  "base": 108,
+  "linear": 20,
+  "quadratic": 5,
+  "steps": [
+   [
+    4,
+    30
+   ],
+   [
+    8,
+    50
+   ]
+  ],
+  "breakPercent": 60
+ },
+ "waves": [
+  {
+   "w": 1,
+   "xp": 36,
+   "coin": 10,
+   "budget": 10,
+   "qi": 10,
+   "oldXP": 40,
+   "boss": null,
+   "eliteCap": 0
+  },
+  {
+   "w": 2,
+   "xp": 54,
+   "coin": 17,
+   "budget": 15,
+   "qi": 13,
+   "oldXP": 64,
+   "boss": null,
+   "eliteCap": 0
+  },
+  {
+   "w": 3,
+   "xp": 64,
+   "coin": 16,
+   "budget": 20,
+   "qi": 16,
+   "oldXP": 76,
+   "boss": null,
+   "eliteCap": 1
+  },
+  {
+   "w": 4,
+   "xp": 72,
+   "coin": 20,
+   "budget": 24,
+   "qi": 18,
+   "oldXP": 96,
+   "boss": null,
+   "eliteCap": 1
+  },
+  {
+   "w": 5,
+   "xp": 100,
+   "coin": 34,
+   "budget": 17,
+   "qi": 19,
+   "oldXP": 148,
+   "boss": {
+    "wave": 5,
+    "name": "白骨将",
+    "wards": 2,
+    "phases": 2,
+    "hp": 790
+   },
+   "eliteCap": 0
+  },
+  {
+   "w": 6,
+   "xp": 66,
+   "coin": 18,
+   "budget": 27,
+   "qi": 19,
+   "oldXP": 100,
+   "boss": null,
+   "eliteCap": 1
+  },
+  {
+   "w": 7,
+   "xp": 104,
+   "coin": 20,
+   "budget": 31,
+   "qi": 21,
+   "oldXP": 108,
+   "boss": null,
+   "eliteCap": 2
+  },
+  {
+   "w": 8,
+   "xp": 108,
+   "coin": 22,
+   "budget": 34,
+   "qi": 23,
+   "oldXP": 128,
+   "boss": null,
+   "eliteCap": 2
+  },
+  {
+   "w": 9,
+   "xp": 132,
+   "coin": 24,
+   "budget": 37,
+   "qi": 26,
+   "oldXP": 140,
+   "boss": null,
+   "eliteCap": 2
+  },
+  {
+   "w": 10,
+   "xp": 186,
+   "coin": 42,
+   "budget": 28,
+   "qi": 25,
+   "oldXP": 196,
+   "boss": {
+    "wave": 10,
+    "name": "赤焰狐王",
+    "wards": 4,
+    "phases": 3,
+    "hp": 1520
+   },
+   "eliteCap": 0
+  },
+  {
+   "w": 11,
+   "xp": 180,
+   "coin": 25,
+   "budget": 42,
+   "qi": 26,
+   "oldXP": 140,
+   "boss": null,
+   "eliteCap": 2
+  },
+  {
+   "w": 12,
+   "xp": 222,
+   "coin": 26,
+   "budget": 46,
+   "qi": 29,
+   "oldXP": 152,
+   "boss": null,
+   "eliteCap": 3
+  },
+  {
+   "w": 13,
+   "xp": 148,
+   "coin": 28,
+   "budget": 50,
+   "qi": 31,
+   "oldXP": 172,
+   "boss": null,
+   "eliteCap": 3
+  },
+  {
+   "w": 14,
+   "xp": 170,
+   "coin": 32,
+   "budget": 54,
+   "qi": 34,
+   "oldXP": 196,
+   "boss": null,
+   "eliteCap": 3
+  },
+  {
+   "w": 15,
+   "xp": 202,
+   "coin": 54,
+   "budget": 46,
+   "qi": 34,
+   "oldXP": 292,
+   "boss": {
+    "wave": 15,
+    "name": "霜天龙君",
+    "wards": 9,
+    "phases": 4,
+    "hp": 2750
+   },
+   "eliteCap": 0
+  },
+  {
+   "w": 16,
+   "xp": 224,
+   "coin": 32,
+   "budget": 59,
+   "qi": 34,
+   "oldXP": 184,
+   "boss": null,
+   "eliteCap": 3
+  },
+  {
+   "w": 17,
+   "xp": 272,
+   "coin": 35,
+   "budget": 63,
+   "qi": 37,
+   "oldXP": 208,
+   "boss": null,
+   "eliteCap": 4
+  },
+  {
+   "w": 18,
+   "xp": 268,
+   "coin": 39,
+   "budget": 67,
+   "qi": 40,
+   "oldXP": 232,
+   "boss": null,
+   "eliteCap": 4
+  },
+  {
+   "w": 19,
+   "xp": 294,
+   "coin": 45,
+   "budget": 71,
+   "qi": 43,
+   "oldXP": 256,
+   "boss": null,
+   "eliteCap": 4
+  },
+  {
+   "w": 20,
+   "xp": 386,
+   "coin": 55,
+   "budget": 62,
+   "qi": 42,
+   "oldXP": 360,
+   "boss": {
+    "wave": 20,
+    "name": "无相天魔",
+    "wards": 12,
+    "phases": 5,
+    "hp": 4020
+   },
+   "eliteCap": 0
+  }
+ ],
+ "shop": {
+  "start": 2,
+  "end": 19,
+  "chance": [
+   30,
+   30,
+   65,
+   100
+  ],
+  "before": 15,
+  "after": 10,
+  "cooldown": 1,
+  "fees": [
+   8,
+   16,
+   32
+  ],
+  "reserve": 120,
+  "tiers": [
+   "普通",
+   "稀有",
+   "史诗",
+   "传说"
+  ],
+  "stages": [
+   [
+    2,
+    4,
+    1,
+    70,
+    25,
+    5,
+    0
+   ],
+   [
+    5,
+    8,
+    1.25,
+    54,
+    33,
+    12,
+    1
+   ],
+   [
+    9,
+    12,
+    1.5,
+    39,
+    37,
+    20,
+    4
+   ],
+   [
+    13,
+    16,
+    1.75,
+    27,
+    36,
+    29,
+    8
+   ],
+   [
+    17,
+    19,
+    2,
+    18,
+    32,
+    35,
+    15
+   ]
+  ],
+  "goods": [
+   {
+    "id": "herb",
+    "name": "百草囊",
+    "tier": 0,
+    "base": 16,
+    "cap": 0,
+    "effect": "获得 4 份药草",
+    "value": 4
+   },
+   {
+    "id": "ore",
+    "name": "赤铁匣",
+    "tier": 0,
+    "base": 18,
+    "cap": 0,
+    "effect": "获得 4 份玄铁",
+    "value": 4
+   },
+   {
+    "id": "kit",
+    "name": "游方行囊",
+    "tier": 0,
+    "base": 17,
+    "cap": 0,
+    "effect": "药草与玄铁各得 2 份",
+    "value": 2
+   },
+   {
+    "id": "shield",
+    "name": "金刚符",
+    "tier": 1,
+    "base": 25,
+    "cap": 0,
+    "effect": "抵消接下来 2 次伤害",
+    "value": 2
+   },
+   {
+    "id": "jade",
+    "name": "璞玉",
+    "tier": 1,
+    "base": 24,
+    "cap": 0,
+    "effect": "获得 2 份灵髓",
+    "value": 2
+   },
+   {
+    "id": "bless",
+    "name": "破军香",
+    "tier": 1,
+    "base": 26,
+    "cap": 0,
+    "effect": "下场首领战伤害 +18%",
+    "value": 18
+   },
+   {
+    "id": "life",
+    "name": "长生玉",
+    "tier": 2,
+    "base": 53,
+    "cap": 2,
+    "effect": "气血上限与当前值 +18",
+    "value": 18
+   },
+   {
+    "id": "edge",
+    "name": "磨剑石",
+    "tier": 2,
+    "base": 60,
+    "cap": 2,
+    "effect": "所有流派伤害 +9%",
+    "value": 9
+   },
+   {
+    "id": "wind",
+    "name": "流云靴",
+    "tier": 2,
+    "base": 51,
+    "cap": 2,
+    "effect": "移速 +8%",
+    "value": 8
+   },
+   {
+    "id": "speed",
+    "name": "疾风铃",
+    "tier": 3,
+    "base": 76,
+    "cap": 2,
+    "effect": "攻速 +12%",
+    "value": 12
+   },
+   {
+    "id": "shell",
+    "name": "玄龟甲",
+    "tier": 3,
+    "base": 85,
+    "cap": 2,
+    "effect": "受到伤害乘数减少 7%",
+    "value": 7
+   },
+   {
+    "id": "talisman",
+    "name": "替身纸人",
+    "tier": 3,
+    "base": 89,
+    "cap": 1,
+    "effect": "抵挡一次致命伤并恢复 25% 气血",
+    "value": 25
+   }
+  ],
+  "rescue": {
+   "wave": 20,
+   "price": 120,
+   "fraction": 0.35,
+   "inv": 2
+  }
+ },
+ "creatures": [
+  {
+   "name": "小妖",
+   "cost": 1,
+   "min": 1,
+   "hp": 0.6,
+   "speed": 1.05,
+   "damage": 0.75,
+   "rule": "群聚，近身追击"
+  },
+  {
+   "name": "刀妖",
+   "cost": 2,
+   "min": 1,
+   "hp": 1,
+   "speed": 1,
+   "damage": 1,
+   "rule": "常规追击"
+  },
+  {
+   "name": "盾卫",
+   "cost": 4,
+   "min": 3,
+   "hp": 1.6,
+   "speed": 0.72,
+   "damage": 0.85,
+   "rule": "前方 100 度减伤 40%，攻击后露背 1.2 秒"
+  },
+  {
+   "name": "弓妖",
+   "cost": 3,
+   "min": 3,
+   "hp": 0.85,
+   "speed": 0.85,
+   "damage": 0.9,
+   "rule": "站定 0.65 秒后射击"
+  },
+  {
+   "name": "扑兽",
+   "cost": 3,
+   "min": 2,
+   "hp": 0.85,
+   "speed": 1.35,
+   "damage": 1,
+   "rule": "锁定直线 0.8 秒后突进"
+  },
+  {
+   "name": "精英",
+   "cost": 6,
+   "min": 3,
+   "hp": 2.1,
+   "speed": 0.9,
+   "damage": 1.3,
+   "rule": "冲锋加一项词缀"
+  },
+  {
+   "name": "护法",
+   "cost": 3,
+   "min": 5,
+   "hp": 0,
+   "speed": 1,
+   "damage": 1,
+   "rule": "沿用首领 4.4% 生命，按阶段生成"
+  },
+  {
+   "name": "金兽",
+   "cost": 1,
+   "min": 3,
+   "hp": 0.45,
+   "speed": 1.6,
+   "damage": 0,
+   "rule": "无伤害，绕场 6 秒后减速"
+  },
+  {
+   "name": "影刃",
+   "cost": 5,
+   "min": 7,
+   "hp": 0.85,
+   "speed": 1.25,
+   "damage": 1.45,
+   "rule": "潜行 1.5 秒，显形预警 0.95 秒，落空硬直 1.2 秒"
+  }
+ ],
+ "tags": [
+  {
+   "name": "群聚",
+   "min": 1,
+   "weight": 30,
+   "weights": [
+    65,
+    20,
+    0,
+    5,
+    10
+   ],
+   "core": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "盾弓",
+   "min": 3,
+   "weight": 24,
+   "weights": [
+    10,
+    20,
+    35,
+    35,
+    0
+   ],
+   "core": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "突脸",
+   "min": 2,
+   "weight": 24,
+   "weights": [
+    10,
+    23,
+    0,
+    7,
+    60
+   ],
+   "core": [
+    4,
+    4
+   ]
+  },
+  {
+   "name": "混编",
+   "min": 1,
+   "weight": 22,
+   "weights": [
+    18,
+    35,
+    15,
+    17,
+    15
+   ],
+   "core": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "金兽潮",
+   "min": 3,
+   "weight": 50,
+   "weights": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "core": []
+  },
+  {
+   "name": "夜袭",
+   "min": 7,
+   "weight": 50,
+   "weights": [
+    22,
+    48,
+    0,
+    10,
+    20
+   ],
+   "core": [
+    8,
+    8
+   ]
+  }
+ ],
+ "affixes": [
+  {
+   "name": "寒霜",
+   "min": 4,
+   "cost": 1,
+   "weight": 18,
+   "effect": "半径 95 内减速 18%，出圈 0.4 秒解除，冲刺距离不变",
+   "counter": "蓝色雪环，绕出圈"
+  },
+  {
+   "name": "余烬",
+   "min": 4,
+   "cost": 1,
+   "weight": 18,
+   "effect": "死后 1.1 秒爆炸，半径 82，造成基础接触伤害的 80%",
+   "counter": "橙色倒计时圈，及时撤离"
+  },
+  {
+   "name": "刚体",
+   "min": 3,
+   "cost": 1,
+   "weight": 20,
+   "effect": "击退距离减 70%，冲锋撞墙后失效 2 秒",
+   "counter": "金甲裂纹，诱导撞墙"
+  },
+  {
+   "name": "狂暴",
+   "min": 6,
+   "cost": 2,
+   "weight": 14,
+   "effect": "首次低于 45% 气血，预警 0.7 秒，随后 4 秒移速加 25%",
+   "counter": "红爪闪烁，留冲刺"
+  },
+  {
+   "name": "裂生",
+   "min": 7,
+   "cost": 2,
+   "weight": 12,
+   "effect": "死亡 0.9 秒后生两只幼兽，各 20% 母体生命、40% 伤害，无奖励，6 秒消散",
+   "counter": "紫色双影，留范围技"
+  },
+  {
+   "name": "灵障",
+   "min": 8,
+   "cost": 2,
+   "weight": 10,
+   "effect": "每 8 秒为自身获得 12% 最大气血护盾，持续 2 秒，不叠加",
+   "counter": "青盾亮起，换目标"
+  },
+  {
+   "name": "雷印",
+   "min": 11,
+   "cost": 2,
+   "weight": 8,
+   "effect": "每 6 秒锁定玩家旧位置，1 秒后半径 65 落雷，造成基础接触伤害的 90%",
+   "counter": "白色雷纹，横向闪避"
+  }
+ ],
+ "special": {
+  "start": 3,
+  "end": 19,
+  "count": [
+   2,
+   3
+  ],
+  "goldExtra": 25,
+  "assassinExtra": 10
+ },
+ "limits": {
+  "ranged": 4,
+  "shield": 3,
+  "leap": 5,
+  "active": [
+   9,
+   12,
+   15,
+   18
+  ],
+  "threat": 2,
+  "spacing": [
+   0.8,
+   0.66,
+   0.54,
+   0.46
+  ]
+ },
+ "altar": {
+  "wave": 19,
+  "cost": 90,
+  "blocks": 2
+ },
+ "wood": {
+  "damage": 25,
+  "reach": 96,
+  "arc": 150,
+  "interval": 0.36,
+  "knock": 12,
+  "skillRadius": 125,
+  "skillDamage": 26,
+  "skillPush": 46,
+  "skillCooldown": 5
+ },
+ "first": {
+  "groups": [
+   1,
+   0,
+   0
+  ],
+  "normal": 0.75,
+  "uncommon": 0.25
+ },
+ "level": {
+  "damage": 0.065
+ },
+ "bosses": [
+  {
+   "wave": 5,
+   "name": "白骨将",
+   "wards": 2,
+   "phases": 2,
+   "hp": 790
+  },
+  {
+   "wave": 10,
+   "name": "赤焰狐王",
+   "wards": 4,
+   "phases": 3,
+   "hp": 1520
+  },
+  {
+   "wave": 15,
+   "name": "霜天龙君",
+   "wards": 9,
+   "phases": 4,
+   "hp": 2750
+  },
+  {
+   "wave": 20,
+   "name": "无相天魔",
+   "wards": 12,
+   "phases": 5,
+   "hp": 4020
+  }
+ ]
+}
+const D=(()=>{const C=cfg;const S=C.shop,assert=(b,m)=>{if(!b)throw Error(m)}
+function need(level){
+ const n=level-1,c=C.xp
+ return c.base+c.linear*n+c.quadratic*n*n+c.steps.reduce((s,[l,d])=>s+(level>=l?d:0),0)
+}
+// 独立随机流。更换商品不能改变后续敌人或商人出现时机。
+function rng(seed,kind,w=0,t=0){
+ let x=seed>>>0
+ for(const a of [kind,w,t]){x=Math.imul(x^a,0x85ebca6b);x^=x>>>13}
+ return ()=>{x=x+0x6D2B79F5|0;let v=Math.imul(x^x>>>15,1|x);v^=v+Math.imul(v^v>>>7,61|v);return ((v^v>>>14)>>>0)/4294967296}
+}
+function pick(random,items,weight=()=>1){
+ const sum=items.reduce((s,o)=>s+weight(o),0)
+ if(sum<=0)return null
+ let v=random()*sum
+ for(const o of items)if((v-=weight(o))<0)return o
+ throw Error('weight')
+}
+function shuffle(a,r){
+ for(let j=a.length-1;j>0;j--){let k=Math.floor(r()*(j+1));[a[j],a[k]]=[a[k],a[j]]}
+ return a
+}
+function schedule(n){
+ const rows=C.waves.filter(q=>!q.boss&&q.w>=C.special.start&&q.w<=C.special.end).map(q=>q.w),all=[]
+ function search(i,l){
+  if(l.length==n){all.push(l);return}
+  for(;i<rows.length;i++)if(!l.length||rows[i]-l.at(-1)>1)search(i+1,l.concat(rows[i]))
+ }
+ search(0,[]);assert(all.length,'special slots');return all
+}
+const calendars=new Map(C.special.count.map(n=>[n,schedule(n)]))
+function arrival(w,state,random){
+ if(w<S.start||w>S.end)return false
+ if(state.cool){state.cool--;return false}
+ let chance=S.chance[Math.min(state.miss,S.chance.length-1)]
+ chance+=w%5==4?S.before:w%5==0?S.after:0
+ if(random()*100<Math.min(100,chance)){state.cool=S.cooldown;state.miss=0;return true}
+ state.miss++;return false
+}
+function stage(w){return S.stages.find(([a,b])=>w>=a&&w<=b)}
+function pool(run){
+ return S.goods.filter(o=>!o.cap||(run.bag[o.id]||0)<o.cap)
+}
+function weightedGood(r,list,s){
+ const tier=pick(r,[0,1,2,3],k=>list.some(o=>o.tier==k)?s[3+k]:0)
+ return pick(r,list.filter(o=>o.tier===tier))
+}
+function rollShelf(run,w,old=[],roll=0){
+ const r=rng(run.seed,44,w,roll),s=stage(w),result=old.slice()
+ const used=new Set(old.filter(Boolean).map(o=>o.id))
+ for(let i=0;i<2;i++){
+  if(result[i]?.sold)continue
+  const legal=pool(run).filter(o=>!used.has(o.id))
+  const item=weightedGood(r,legal,s)
+  if(!item)return null
+  used.add(item.id);result[i]={...item,price:Math.ceil(s[2]*item.base),sold:false}
+ }
+ // 首访初架保护。仅双件均不可买时，重抽第二件。
+ if(!roll&&run.visits===1&&result.every(o=>o.price>run.cash)){
+  const affordable=pool(run).filter(o=>o.id!==result[0].id&&Math.ceil(s[2]*o.base)<=run.cash)
+  const item=weightedGood(r,affordable,s)
+  if(item)result[1]={...item,price:Math.ceil(s[2]*item.base),sold:false}
+ }
+ return result
+}
+function open(run,w){
+ if(run.shop?.w===w)return run.shop
+ run.visits++
+ const slots=rollShelf(run,w);assert(slots,'empty shelf')
+ return run.shop={w,roll:0,slots}
+}
+function buy(run,i){
+ const o=run.shop?.slots[i]
+ if(!o||o.sold||run.cash<o.price||o.cap&&run.bag[o.id]>=o.cap)return false
+ run.cash-=o.price;run.spent+=o.price;run.bag[o.id]=(run.bag[o.id]||0)+1;o.sold=true
+ return o.id // 上层按 ID 发放一次，和扣款一起存档
+}
+function reroll(run){
+ const shop=run.shop
+ if(!shop||shop.slots.every(o=>o.sold)||shop.roll>=S.fees.length)return false
+ const price=S.fees[shop.roll]
+ if(run.cash<price)return false
+ const next=rollShelf(run,shop.w,shop.slots,shop.roll+1)
+ if(!next)return false
+ run.cash-=price;run.fees+=price;shop.slots=next;shop.roll++;return true
+}
+function init(seed){
+ const r=rng(seed,1)
+ return {seed,visits:0,miss:0,cool:0,cash:0,spent:0,fees:0,bag:{},shop:null,special:pick(r,calendars.get(pick(r,C.special.count))),prev:'',xp:0,level:1,income:0}
+}
+function enemies(run,q){
+ const w=q.w,r=rng(run.seed,2,w),special=run.special.includes(w),A=C.creatures
+ const allowed=C.tags.filter((t,i)=>t.min<=w&&(special?i>=4:i<4)&&t.name!==run.prev)
+ const tag=pick(r,allowed,t=>t.weight)
+ assert(tag,'illegal tag')
+ run.prev=tag.name
+ const bonus=tag.name=='金兽潮'?C.special.goldExtra:tag.name=='夜袭'?C.special.assassinExtra:0
+ const list=[],counts=Array(A.length).fill(0),seen=new Set()
+ let B=q.budget
+ function add(k,aff=null){
+  let cost=A[k].cost+(aff?.cost||0)
+  assert(cost<=B&&w>=A[k].min,'budget')
+  B-=cost;counts[k]++;list.push({id:k,unit:A[k].name,cost,affix:aff?.name||null})
+ }
+ if(q.boss)for(let j=0;j<q.boss.wards;j++)add(6)
+ if(tag.name=='金兽潮'){while(B>=A[7].cost)add(7)}
+ else {
+  for(const id of tag.core)add(id)
+  if(!special&&!q.boss){
+   const n=q.eliteCap?Math.ceil(q.eliteCap/2)+Math.floor(r()*(Math.floor(q.eliteCap/2)+1)):0
+   for(let j=0;j<n;j++){
+    const aff=pick(r,C.affixes.filter(a=>a.min<=w&&!seen.has(a.name)&&A[5].cost+a.cost<=B),a=>a.weight)
+    if(!aff)break
+    add(5,aff);seen.add(aff.name)
+   }
+  }
+  while(B>0){
+   const k=pick(r,[0,1,2,3,4],i=>{
+    if(A[i].cost>B||A[i].min>w)return 0
+    const cap=[Infinity,Infinity,C.limits.shield,C.limits.ranged,C.limits.leap][i]
+    return counts[i]>=cap?0:tag.weights[i]
+   })
+   add(k??0)
+  }
+ }
+ assert(B===0,'unspent')
+ const escort=list.filter(o=>o.id!==6)
+ shuffle(escort,r)
+ const wards=list.filter(o=>o.id===6)
+ let consumed=0,total=q.coin+bonus
+ if(!q.boss)for(const m of escort){
+  for(const [k,v] of [['xp',q.xp],['coin',total],['qi',q.qi]]){
+   m[k]=Math.floor(v*(consumed+m.cost)/q.budget)-Math.floor(v*consumed/q.budget)
+  }
+  consumed+=m.cost
+ }
+ const phases={}
+ if(q.boss)for(const [k,v] of [['xp',q.xp],['coin',total],['qi',q.qi]]){
+  const a=Math.floor(v*C.xp.breakPercent/100)
+  phases[k]=[a,v-a]
+ }
+ return {w,tag:tag.name,bonus,escort,wards,boss:q.boss,phases}
+}
+function pray(run,w){
+ if(w!==C.altar.wave||run.blocks||run.cash<C.altar.cost)return false
+ run.blocks=C.altar.blocks;run.cash-=C.altar.cost;return true
+}
+
+return {need,rng,init,enemies,arrival,open,buy,reroll,pray}})()
+const market=cfg.shop,wood=cfg.wood
+function initPurse(){
+ run.gold=run.earned=run.spent=run.totalXP=0
+ run.kinds={normal:0,elite:0,boss:0}
+ run.inventory={};run.usedRescue=false
+ run.director=D.init(Math.floor(R()*4294967296));run.credit=0;run.shopChecked=0;run.slow=0
+}
+const owned=id=>run.inventory[id]||0
+const itemName=id=>market.goods.find(o=>o.id==id).name
+let wave,spawnR,alarms,edges
+function credit(n){
+ for(let j=0;j<n;j++){
+ run.credit++
+ if(run.credit%10==0&&val('grow')){
+ for(let h of p.history)if(h.c[3]=='grow')h.growth=(h.growth||0)+h.n
+ p.max+=val('grow');heal(val('grow'))
+ }
+ if(run.credit%5==0)heal(val('elixir'))
+ }}
+function lootFor(e){
+ const kind=e.b==4?'boss':e.b==3||e.ward?'elite':'normal'
+ run.kinds[kind]++
+ if(wave.boss)return
+ let m=e.data
+ credit(m.qi)
+ loot.push({x:e.x,y:e.y,kind,xp:m.xp,gold:m.coin,spirit:m.qi})
+}
+function payPhase(i){
+ if(!wave.boss||wave.paid[i])return
+ wave.paid[i]=true
+ const t=wave.phases
+ credit(t.qi[i]-(i?7:0))
+ collect({x:600,y:215,kind:'boss',xp:t.xp[i],gold:t.coin[i],spirit:t.qi[i]})
+}
+function collect(l){
+ if(l.gone)return
+ l.gone=true;p.xp+=l.xp;run.totalXP+=l.xp
+ run.gold+=l.gold;run.earned+=l.gold
+ gain(l.spirit*[3,7,15,0][realm])
+ effect(l,l.kind=='normal'?cyan:gold,22,.2)
+ if(l.kind!='normal'){
+ let q={x:clamp(l.x,105,1095),y:clamp(l.y,165,635)}
+ effect(q,gold,'+'+l.xp+' 经验    +'+l.gold+' 金',.96,'number')
+ tone(980,.16)
+ }
+}
+function payGold(amount){
+ if(amount>run.gold)return false
+ run.gold-=amount;run.spent+=amount;return true
+}
+function traderHere(){return run.director.shop?.w===w}
+function checkTrade(){
+ if(run.shopChecked===w)return false
+ run.shopChecked=w
+ let d=run.director
+ if(!D.arrival(w,d,D.rng(d.seed,3,w)))return false
+ d.cash=run.gold;D.open(d,w)
+ run.shopNote='每格限购一次  ·  换货保留已售格  ·  本次最多换三次'
+ openTrader();return true
+}
+function openTrader(){
+ if(!traderHere())return
+ resetInput();mode='market';lock=performance.now()+170
+}
+function closeTrader(){
+ if(w%5===1||w%5===3)nextWave()
+ else camp()
+}
+function buy(i){
+ if(mode!='market'||!traderHere())return
+ let d=run.director,o=d.shop.slots[i]
+ if(!o||o.sold)return
+ if(!D.buy(d,i)){run.shopNote='还差 '+(o.price-run.gold)+' 金币';return}
+ payGold(o.price)
+ let {id,value:v}=o
+ if(['herb','ore','jade'].includes(id))run[id]+=v
+ else if(id=='kit'){run.herb+=v;run.ore+=v}
+ else if(id=='life'){p.max+=v;p.hp+=v}
+ else run.inventory[id]=owned(id)+v
+ run.shopNote='购得'+o.name+'   ·   '+o.effect+'   ·   花费 '+o.price+' 金币'
+ note(run.shopNote);tone(1140,.17)
+}
+function restock(){
+ if(mode!='market'||!traderHere())return
+ let d=run.director,price=market.fees[d.shop.roll]
+ if(!D.reroll(d))return
+ payGold(price);run.shopNote='换货完成，已售货格保留。';tone(740,.14)
+}
+function blessing(){
+ let d=run.director;d.cash=run.gold
+ if(mode=='camp'&&D.pray(d,w)){
+ payGold(cfg.altar.cost);run.inventory.shield=owned('shield')+cfg.altar.blocks
+ note('天命祈福 · 获得两层挡伤');tone(790,.2)
+ }
+}
+function canRescue(){
+ return mode=='lost'&&w==market.rescue.wave&&!run.usedRescue&&run.gold>=market.rescue.price
+}
+function rescue(){
+ if(!canRescue()||!payGold(market.rescue.price))return
+ run.usedRescue=true;p.hp=Math.ceil(p.max*market.rescue.fraction)
+ p.inv=market.rescue.inv;p.dc=p.sc=0;p.red=0;mode='play';resetInput();tone(1050,.5)
+}
+function coin(x,y,r){
+ dot(x,y,r,'#ad672c');dot(x,y-1,r*.86,'#f2be60')
+ ring(x,y-1,r*.68,'#b16c2f',1.5);box(x-r*.27,y-r*.27-1,r*.54,r*.54,ink)
+}
+function merchantPortrait(x,y){
+ g.save();g.translate(x,y)
+ ring(0,0,54,'#956f49');dot(0,0,49,'#263c39')
+ box(-40,-20,19,51,'#a25e36');box(-38,-29,15,10,gold)
+ poly('#b65838',-43,33,-20,10,19,9,44,31,17,49,-15,49)
+ dot(0,0,24,'#e1ac7f')
+ poly('#e4d2ad',-22,0,-11,10,0,6,17,10,21,0,13,29,0,45,-12,29)
+ for(let j of [-1,1]){dot(10*j,0,2.6,ink);line(5*j,-4,17*j,-8,paper,3)}
+ poly('#c98b47',-48,-12,0,-47,48,-12,0,-7)
+ for(let i=-3;i<=3;i++)line(0,-45,13*i,-12,'#f1c782',1.4)
+ line(-47,-12,46,-12,gold,4);line(37,-12,37,8,pink,3);coin(37,11,7)
+ g.restore()
+}
+function drawMarket(){
+ let d=run.director,shop=d.shop
+ box(0,0,1200,675,'#061d21ee')
+ merchantPortrait(110,92)
+ txt(lands[realm]+'   /   第 '+w+' 波后',198,68,18,cyan,'left')
+ txt('流浪商人',193,123,40,paper,'left')
+ coin(885,81,19);txt('持有 '+run.gold+' 金币',920,91,26,gold,'left')
+ txt('药草 '+run.herb+'   玄铁 '+run.ore+'   灵髓 '+run.jade,1118,130,17,paper,'right')
+ line(65,164,1135,164,'#b69a67',1.5)
+ shop.slots.forEach((o,i)=>{
+ let x=150+465*i,k=['#d8e1dd','#8fd7ff','#e6acff',gold][o.tier],cx=x+217
+ let sold=o.sold,can=!sold&&o.price<=run.gold
+ frameBox(x,190,435,275,sold?'#637370':k,grad(193,466,k+'2a','#09262b'))
+ txt('0'+(i+1)+'   /   '+market.tiers[o.tier],cx,230,19,sold?'#879a95':k)
+ txt(o.name,cx,290,37,sold?'#879a95':paper)
+ txt(o.effect,cx,337,20,sold?'#879a95':k)
+ txt(o.cap?'本局限购 '+o.cap+' 件，已购 '+(d.bag[o.id]||0):'当场生效',cx,367,16,'#bccdc7')
+ button(x+80,388,275,52,sold?'已售罄':o.price+' 金币'+(can?'  购入':'  不足'),()=>buy(i),can?paper:'#94aaa4',can?'#a53f29':'#173032',19)
+ })
+ txt(run.shopNote,600,507,19,gold)
+ txt(w==19?'最后一站  ·  行营可用 90 金祈福  ·  最终战续命需要 120 金':'此行第 '+d.visits+' 次相遇    ·    下次到访随机    ·    金币可留待后用',600,546,18,cyan)
+ let fee=market.fees[shop.roll],sold=shop.slots.every(o=>o.sold)
+ button(213,577,335,60,sold?'货已售罄':!fee?'换货已达上限':'R  换货 '+fee+' 金   '+shop.roll+'/3',restock,!sold&&fee<=run.gold?gold:'#859892',ink,20)
+ button(641,577,335,60,w%5===1||w%5===3?'前往下一波  ↵':'返回行营  ↵',closeTrader,paper,red,23)
+}
+function woodBlade(x,y,a,size=1){
+ g.save();g.translate(x,y);g.rotate(a);g.scale(size,size)
+ poly('#502e22',11,-3,30,-4,30,-7,78,-5,89,0,78,6,30,7,30,4,11,4)
+ poly('#ffce82',27,-4,78,-4,88,0,27,2)
+ poly('#b66d39',28,1,88,0,78,4,28,5)
+ line(37,-2,74,-1,'#b16a35',1.6)
+ box(21,-11,6,22,'#d9974d');box(22,-9,2,18,paper)
+ for(let j=0;j<3;j++)box(10+4*j,-3,2,7,'#bd6947')
+ line(10,0,1,9,pink,2.4);g.restore()
+}
+
+const paths=[
+['御剑','飞剑破空，分光追魂','剑雨','向前连发三轮剑扇',100,cyan],
+['合一','环剑不离身，贴身绞杀','剑旋','高速旋斩并抵消妖弹',125,'#b4dbff'],
+['剑修','拖刀蓄势，第三斩爆发','拔刀','前方三连斩，短暂无敌',135,'#ffd397'],
+['符修','贴符引雷，结阵伤敌','雷池','身前布下持续雷阵',100,'#f6bcff'],
+['丹修','丹火灼敌，服丹叠劲','服丹','回血增势，最多叠五层',115,'#b7ef8d'],
+['妖修','饮血化妖，攻守切换','化形','狼形强攻，龟形减伤一半',140,'#ff957a'],
+['体修','拳脚震敌，挨打反击','撼山','霸体两秒，震伤周围敌人',195,gold],
+['散修','木剑向前横扫','震气','震开近身妖物',100,paper]]
+let mode='home',path=7,p,w,realm,time,foes,shots,loot,fx,zones,left,spawnCD,rest,kills,offers,breaking,keys={},sticks={},mouse,muted=false,ac,buttons=[],lock=0,seq=0
+function tone(f,d=.09){if(!ac||muted)return;let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*.66,ac.currentTime+d);v.gain.value=.038;v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+const ranks=['凡品','灵品','地品','天品'],colors=['#dbdfd4','#73dfce','#dfabff','#ffd06d']
+const val=k=>p.mods[k]||0
+// 名称、效果、适用流派、属性、各品质数值、上限
+const cards=[
+['洗髓经','气血上限 +@，恢复等量','*','hp',[14,26,45,75]],
+['凝气','伤害 +@%','*','power',[9,16,28,42]],
+['疾风','攻速 +@%','*','speed',[9,16,26,38]],
+['踏云','移速 +@%','*','move',[7,12,20,32],45],
+['缩地','闪避冷却缩短 @%','*','dash',[9,17,27,40],55],
+['聚灵','吸取灵石距离 +@','*','pull',[50,95,155,230],225],
+['回春','每过一波额外回血 @','*','regen',[2,4,7,11],25],
+['通玄','绝技冷却缩短 @%','*','skill',[7,13,23,36],48],
+['分光','齐发飞剑 +@ 柄','0','multi',[1,2,3,4],6],
+['透骨','额外贯穿 @ 个目标','0','pierce',[1,2,4,8],6],
+['回风','@% 概率折返，再伤一次','0','back',[30,55,80,100],100],
+['追魂','出手后每秒转向 @ 度','0','home',[85,155,260,440],500],
+['藏锋','环身飞剑 +@ 柄','1','orbit',[1,2,3,4],5],
+['剑心','贴身剑伤 +@%','1','close',[14,28,48,72]],
+['游龙','拖刀蓄力速度 +@%','2','charge',[25,50,90,150],180],
+['断岳','第三斩威力 +@%','2','finisher',[30,55,90,150]],
+['天罡','刀光范围 +@','2','reach',[13,23,38,60],100],
+['雷火','每道符雷伤害 +@','3','lightning',[6,12,22,36]],
+['连雷','符印追加 @ 道雷击','3','bolts',[1,2,3,4],5],
+['八卦','雷阵半径 +@','3','field',[17,30,50,80],120],
+['炉火','丹火额外分裂 @ 团','4','fire',[1,2,3,4],5],
+['九转','每层丹劲增伤再加 @%','4','dose',[2,4,7,11]],
+['汲血','每击额外吸取 @ 点妖血','5','drink',[1,2,4,7],8],
+['兽王','狼爪威力 +@%','5','claws',[18,35,65,110]],
+['崩山拳','拳脚威力 +@%','6','fist',[12,24,42,72]],
+['铁骨','每十功绩气血 +@，卸下清零','6','grow',[1,2,3,4],5],
+['饮血拳','拳脚吸血 @%','6','leech',[1,2,3,5],6],
+['金钟罩','受击反伤 +@% 最大气血','6','thorns',[12,23,40,65]],
+['不动明王','霸体延长 @ 秒','6','armor',[0.4,0.8,1.4,2.2],3],
+['肉身为剑','体剑双修，挥击附气血 @% 伤害','26','body',[0,0,6,11]],
+['剑引天雷','御剑兼符，每四击落雷威力 @','012','storm',[0,0,21,38]],
+['血丹共生','妖丹双修，每五功绩回血 @','45','elixir',[0,0,4,7]],
+['拳镇雷池','拳符双修，闪避留雷阵 @ 秒','36','wake',[0,0,2,4]],
+['丹剑同源','丹剑双修，绝技后回复 @ 气血','0124','cure',[0,0,5,9]]]
+// 传承与拜帖独立于七卷装备栏。7 代表未定流派。
+const FREE=7
+const lineages=['青冥剑谱','归一剑轮','斩岳刀典','九霄符经','丹霞要诀','化妖秘卷','金刚拳谱']
+const vows=['','伤害 +6%，开放剑门委托','每波回血 4，开放药谷委托']
+const kin=i=>[0,1,2,6].includes(i)?1:2
+const enrolled=()=>run.sect==1||run.sect==2
+const sectArts=[
+ ['锋芒','伤害 +@%','s1','edge',[10,17,30,44],60],
+ ['剑步','冲刺无敌延长 @ 秒','s1','veil',[.06,.1,.16,.22],.34],
+ ['灵泉','每波额外回血 @','s2','spring',[3,5,8,12],24],
+ ['回元','绝技恢复 @ 点气血','s2','bloom',[2,4,6,9],12]]
+const groupNames=['通用','传承','拜帖','流派','宗门']
+const drawTable=[[50,32,18,0,0],[40,40,0,0,20],[25,0,15,60,0],[20,0,0,64,16]]
+const eventTable=[[40,40,20],[35,50,15],[40,20,40],[50,30,20]]
+const state=()=>2*Number(path!=FREE)+Number(enrolled())
+function weights(events=false){
+ let row=[...(events?eventTable:drawTable)[state()]]
+ if(run.sect==3)row[2]=0
+ if(!events&&run.focus!=null&&row[run.focus])row[run.focus]+=25
+ return row
+}
+function roll(rows,weight){
+ let acc=0,valid=[]
+ for(let x of rows){let n=weight(x);if(n>0){acc+=n;valid.push([x,acc])}}
+ if(!acc)return null
+ let pick=R()*acc
+ return valid.find(t=>t[1]>pick)[0]
+}
+const pickPath=ids=>roll(ids,i=>run.sect==kin(i)?2:1)
+const pickSect=ids=>roll(ids,i=>path!=FREE&&i==kin(path)?2:1)
+function bindPath(i){
+ if(path!=FREE||!Number.isInteger(i)||i<0||i>=FREE)return
+ let add=paths[i][4]-paths[FREE][4]
+ p.max+=add;p.hp+=add;p.cd=0;p.sc=0;path=i
+ p.swing=0
+ note('传承已定 · '+paths[i][0]+'    E '+paths[i][2]+'    '+paths[i][3])
+}
+function bindSect(i){
+ if(run.sect!=0||![1,2].includes(i))return
+ run.sect=i;note('拜入'+sects[i]+'    '+vows[i])
+}
+function recalc(){
+ p.mods={}
+ for(let h of p.history){let k=h.c[3];p.mods[k]=val(k)+h.n}
+}
+function expel(){
+ run.sect=3;run.focus=null
+ p.history=p.history.filter(h=>h.group!=4);recalc()
+ note('已被逐出宗门，宗门功法收回，流派保留')
+}
+function poolFor(tier,big,hand){
+ let ok=c=>c[4][tier]>0&&!hand.some(h=>h.c===c)&&val(c[3])+c[4][tier]<=(c[5]??Infinity)
+ let base=cards.filter(ok)
+ return [
+  base.filter(c=>c[2]=='*'),
+  path==FREE&&!big?lineages.map((_,id)=>id).filter(id=>!hand.some(h=>h.group==1&&h.id==id)):[],
+  run.sect==0&&!big&&!hand.some(h=>h.group==2)?[1,2]:[],
+  path==FREE?[]:base.filter(c=>c[2].includes(String(path))),
+  enrolled()?sectArts.filter(c=>c[2]=='s'+run.sect&&ok(c)):[]
+ ]
+}
+function drawHand(big){
+ let hand=[],row=big?weightsWithoutFocus():weights()
+ if(!big&&p.level==2&&path==FREE){
+ for(let group of cfg.first.groups){
+ if(group==1)hand.push({group,id:pickPath(lineages.map((_,id)=>id)),tier:null})
+ else{
+ let tier=roll([0,1],i=>i?cfg.first.uncommon:cfg.first.normal),c=roll(poolFor(tier,false,hand)[0],()=>1)
+ hand.push({group,c,tier,n:c[4][tier]})
+ }
+ }
+ return hand
+ }
+ for(let slot=0;slot<3;slot++){
+  let r=R(),tier=big?(r<.8?2:3):r<.56?0:r<.84?1:r<.96?2:3
+  let pools=poolFor(tier,big,hand)
+  let forced=null
+  if(!big&&path==FREE){
+   if(slot==0)forced=1
+   else if(slot==2&&!hand.some(h=>h.group==0))forced=0
+  }else if(path!=FREE&&((big&&slot==0)||(slot==2&&!hand.some(h=>h.group==3))))forced=3
+  let mix=pools[3].filter(c=>c[2].length>1)
+  if(big&&slot==1&&mix.length){forced=3;pools[3]=mix}
+  let group=forced!=null&&pools[forced].length?forced:roll([0,1,2,3,4],g=>pools[g].length?row[g]:0)
+  let list=pools[group]
+  if(group==1||group==2){
+   let id=group==1?pickPath(list):pickSect(list)
+   hand.push({group,id,tier:null})
+  }else{
+   let c=roll(list,()=>1)
+   hand.push({group,c,tier,n:c[4][tier]})
+  }
+ }
+ return hand
+}
+function weightsWithoutFocus(){
+ let row=[...drawTable[state()]];row[1]=row[2]=0;return row
+}
+function offer(big){
+ breaking=big;mode='pick';resetInput();lock=performance.now()+260
+ run.first=!big&&p.level==2&&path==FREE;run.activeFocus=big?null:run.focus
+ offers=drawHand(big)
+ if(!big)run.focus=null
+ tone(big?1250:880,.45)
+}
+function insight(group){
+ run.focus=group
+ note('下次普通三选一 · '+groupNames[group]+'池权重 +25')
+ camp()
+}
+function encounter(){
+ if(w===2){ordinaryEvent();return}
+ let row=weights(true),kind=roll([0,1,2],k=>row[k])
+ if(!kind){ordinaryEvent();return}
+ let options=[],title='',desc=''
+ const refuse=['继续赶路','药草、玄铁各 +1','保留当前身份',()=>{run.ore++;run.herb++;camp()}]
+ if(kind==1&&path==FREE){
+  title='石壁留痕';desc='两道传承只可择一，接受后本局锁定流派，门派仍可另定。'
+  let ids=lineages.map((_,i)=>i)
+  for(let j=0;j<2;j++){
+   let i=pickPath(ids);ids=ids.filter(n=>n!=i)
+   options.push([paths[i][0]+' · '+lineages[i],paths[i][1],'E '+paths[i][2]+' · '+paths[i][3],()=>{bindPath(i);camp()}])
+  }
+ }else if(kind==2&&run.sect==0){
+  let s=pickSect([1,2]);title=sects[s]+' · 山门招录';desc='加入后开启宗门功法与委托，流派独立修习。'
+  options.push(['拜入'+sects[s],vows[s],'两次失约将被逐出',()=>{bindSect(s);camp()}])
+ }else{
+  let g=kind==1?3:4
+  title=kind==1?paths[path][0]+' · 顿悟':sects[run.sect]+' · 传功'
+  desc='静心参悟可提高下一轮普通选卡的对应权重，破境选卡不消耗此效果。'
+  options.push(['静心参悟',groupNames[g]+'池权重 +25','持续一轮，不叠加',()=>insight(g)])
+ }
+ options.push(refuse)
+ decide(title,desc,options,'当前 · '+paths[path][0]+'   /   '+sects[run.sect]+'     '+qiText())
+}
+const roots=[
+ ['杂灵根','气血上限 +16，开局多带药草、玄铁各 2 份'],
+ ['双灵根','移速 +6%，修为获取 +5%'],
+ ['异灵根','伤害 +9%，治疗量降低 15%'],
+ ['天灵根','伤害 +16%，修为获取 +12%，承伤 +15%']]
+const rollRoot=()=>{let u=R();return u<.015?3:u<.15?2:u<.55?1:0}
+const laws=[
+ ['绝灵雾','修为获取 −20%，额外产出药草'],
+ ['藏剑峰','御剑、合一、剑修伤害 +12%，妖速 +8%'],
+ ['炎砂谷','治疗量 −20%，高阶矿产出翻倍'],
+ ['月华泉','每波回血 5，敌方气血 +10%']]
+const costs=[200,800,2400],sects=['无门派','青锋门','灵药谷','已逐出'],traits=['无','疾行 +3%','伤害 +3%','药草 +1']
+const difficulty=()=>1.25**Math.floor(w/10)
+let run,trial,pending,oldLife={hp:0,trait:0},storeOK=true,screenData
+try{let l=JSON.parse(localStorage.getItem('yunhai.cycle'));if(l&&[0,1,2,3].includes(l.trait)&&Number.isInteger(l.hp)&&l.hp>=0&&l.hp<=10)oldLife=l}catch{storeOK=false}
+function reincarnate(again){
+ if((mode=='lost'&&w>=3)||mode=='won'){
+ oldLife={hp:Math.min(10,oldLife.hp+2),trait:1+(path%3)}
+ try{localStorage.setItem('yunhai.cycle',JSON.stringify(oldLife))}catch{storeOK=false}
+ }
+ if(again)start();else mode='home'
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let sealedRoot=null
+try{
+ let lastRoot=localStorage.getItem('yunhai.root')
+ if(lastRoot!==null&&/^[0-3]$/.test(lastRoot))sealedRoot=Number(lastRoot)
+}catch{}
+function destiny(){
+ let root=sealedRoot??rollRoot()
+ sealedRoot=root
+ try{localStorage.setItem('yunhai.root',String(root))}catch{}
+
+ run={root,qi:0,herb:2+(root==0?2:0)+(oldLife.trait==3?1:0),ore:2+(root==0?2:0),jade:0,rank:0,heat:0,will:0,scar:0,armor:0,
+ pet:3,bond:0,petCD:0,sect:0,task:null,blame:0,bag:shuffle([0,1,2,3]),events:shuffle([0,1,2,3]),notes:[]}
+ p.hp=p.max+=oldLife.hp+(root==0?16:0);trial=null;pending=null;shots=[];zones=[];rest=-1;left=0
+ initPurse();run.focus=null;run.activeFocus=null
+ nextWave()
+}
+const law=()=>run.bag[realm]
+const qiText=()=>realm==3?'元婴圆满':'修为 '+Math.floor(run.qi)+' / '+costs[realm]
+const weaponText=()=>['灵剑未定','嗜火 · 伤害 +10%，承伤 +12%','玄霜 · 减伤 10%，移速 −10%','逐风 · 攻速 +15%，治疗 −20%'][run.will]
+const gain=n=>{if(realm<3)run.qi+=n*(law()==0?.8:1)*(run.root==3?1.12:run.root==1?1.05:1)}
+function decide(title,desc,opts,hint){
+ screenData={title,desc,opts,hint};resetInput();mode='decision';lock=performance.now()+210
+}
+function note(s){run.notes.unshift(s);run.notes.length=Math.min(run.notes.length,3)}
+function camp(){
+ mode='camp';resetInput()
+ checkTrade()
+}
+function reward(){
+ let r=run
+ r.herb+=1+(law()==0?1:0);r.ore+=1
+ if(w%5==0||w%5==4)r.jade+=law()==2?2:1
+ if(r.pet>0&&w%5==0){
+ r.pet--
+ if(!r.pet)note('白泽饥饿出走，余生不再相伴')
+ }
+}
+function aftermath(){
+ run.notes=[]
+ if(w==20){mode='won';resetInput();return}
+ reward()
+ if(w%5==0){run.inventory.bless=0;camp();return}
+ if(w%5==2||w%5==4){
+ let r=run
+ if(r.task){
+ let t=r.task;r.task=null
+ let cost=t.trap?5:2
+ let ok=run.credit-t.base>=t.target&&r[t.key]>=cost
+ decide(sects[r.sect]+' · 交差', '功绩 '+(run.credit-t.base)+' / '+t.target+'     '+(t.trap?'同门偷换账簿，索要五份供品':'照约缴纳两份供品')+'     持有'+t.item+' '+r[t.key],[
+ ...(ok?[['履约交付','交出 '+cost+' 份'+t.item,'获得 2 灵髓，消除过失',()=>{r[t.key]-=cost;r.jade+=2;r.blame=0;encounter()}]]:[]),
+ ...(t.trap?[['当堂对质','花费 15 气血，追回账簿','免缴供品，获得 1 灵髓',()=>{pay(15);r.jade++;encounter()}]]:[]),
+ ['放弃委托','记一次过失，累计两次逐出','逐出将收回宗门功法，不能再拜师',()=>{if(++r.blame>=2){expel()}else note('宗门记过一次');encounter()}]],'下一站 · 山间奇遇')
+ }else encounter()
+ }else if(!checkTrade())nextWave()
+}
+function pay(n){p.hp=Math.max(1,p.hp-n)}
+function ordinaryEvent(){
+ let r=run
+ if(!r.events.length)r.events=shuffle([0,1,2,3])
+ let data=[
+ ['悬崖灵药','一株雪参生在崖外，根须盘着乌黑的毒藤。',[
+ ['采下整株','药草 +5，气血 −12','保留根须入炉',()=>{r.herb+=5;pay(12)}],
+ ['就地服食','恢复 30 气血','药性温和，无法留存',()=>heal(30)]]],
+ ['散修问路','山道上，一名受伤的散修拦住了你。',[
+ ['赠药','消耗 2 药草，获得 1 灵髓','若药草不足则用 15 气血疗伤',()=>{if(r.herb>=2)r.herb-=2;else pay(15);r.jade++}],
+ ['绕路离开','玄铁 +2','不结因果',()=>r.ore+=2]]],
+ ['古井饮血','井底传来低语，愿以一身修为换取你的精血。',[
+ ['滴血入井',realm<3?'获得本境门槛 20% 的修为':'灵髓 +2','本局承伤永久 +8%',()=>{if(realm<3)r.qi+=costs[realm]*.2;else r.jade+=2;r.scar+=8}],
+ ['封井','药草与玄铁各 +1','远离井下邪气',()=>{r.herb++;r.ore++}]]],
+ ['剑冢残魂','残剑中栖着一缕剑魂，正窥伺你的本命法器。',[
+ ['收服剑魂','灵髓 +2','命器煞气 +1',()=>{r.jade+=2;r.heat++}],
+ ['净化残剑','命器煞气 −2','获得 2 玄铁',()=>{r.heat=Math.max(0,r.heat-2);r.ore+=2}]]]
+ ][r.events.pop()]
+ decide(data[0],data[1],data[2].map(([name,a,b,fn])=>[name,a,b,()=>{fn();note('奇遇 · '+name);camp()}]),'气血 '+Math.ceil(p.hp)+' / '+p.max+'     药草 '+r.herb+'     玄铁 '+r.ore+'     '+qiText())
+}
+function contract(){
+ let r=run,key=r.sect==1?'ore':'herb',item=r.sect==1?'玄铁':'药草'
+ r.task={target:Math.min(40,24+w),base:run.credit,key,item,trap:R()<.38}
+ note('已接委托，下一次奇遇前交差')
+}
+function feed(rare){
+ let r=run
+ if(r.rank>=8||r[rare?'jade':'ore']<(rare?1:3))return
+ if(rare){r.jade--;r.heat+=2;r.rank=Math.min(8,r.rank+2)}
+ else{r.ore-=3;r.rank++;r.heat=Math.max(0,r.heat-1)}
+ if(rare&&r.heat>=4){
+ r.will=1+Math.floor(R()*3);r.heat=1;r.scar+=4;pay(20)
+ note('命器反噬！失血 20，永久承伤 +4%，剑灵自择属性')
+ }else note('命器淬炼至 '+r.rank+' 阶，每阶伤害 +3%')
+}
+function beginTrial(){
+ trial={next:.55,bolts:[],cast:0,total:5+realm*2,extra:0}
+ p.sc=0;p.dc=0;p.inv=.6;p.banner=0;rest=-1;shots=[];zones=[];fx=[];mode='play';resetInput()
+}
+function thunder(dt){
+ let t=trial;t.next-=dt
+ if(t.next<=0&&(t.cast<t.total||run.qi+1e-6<costs[realm])){
+ t.next=1.12-realm*.11;t.cast++
+ if(t.cast>t.total)t.extra++
+ let radius=85+realm*8
+ for(let i=0;i<realm+1;i++){
+ let q=i?at(p,TAU*(R()+i/3),158):p
+ t.bolts.push({x:q.x,y:q.y,r:radius,life:.82-realm*.035,main:i==0})
+ }
+ }
+ for(let b of t.bolts)if((b.life-=dt)<=0){
+ effect(b,pink,b.r,.33,'bolt')
+ if(dist(b,p)<b.r+9)hurt(20+realm*2)
+ if(t.cast>t.total&&b.main&&run.qi<costs[realm])run.qi+=costs[realm]*.035
+ }
+ t.bolts=t.bolts.filter(b=>b.life>0);fx=fx.filter(f=>(f.t-=dt)>0)
+ if(mode=='play'&&t.cast>=t.total&&run.qi+1e-6>=costs[realm]&&!t.bolts.length){
+ run.qi=0;realm++;p.max+=12;p.hp=p.max;trial=null;fx=[];offer(true)
+ }
+}
+function cardText(h){return h.c[1].replace('@',h.n)+(h.growth?' (+'+h.growth+')':'')}
+function choose(i){
+ pending=offers[i]
+ if(pending.group==1||pending.group==2){
+ if(pending.group==1)bindPath(pending.id);else bindSect(pending.id)
+ run.message=run.notes[0];run.until=time+2.6
+ pending=null;mode='play';p.inv=Math.max(p.inv,.8);tone(920,.26);return
+ }
+ if(p.history.length==7){mode='replace';lock=performance.now()+180;return}
+ equip(-1)
+}
+function equip(index){
+ if(index!=7){
+ let was=val('hp')+(p.history[index]?.growth||0)
+ if(index>=0)p.history.splice(index,1)
+ p.history.push(pending);recalc()
+ let delta=val('hp')-was;p.max+=delta;p.hp=clamp(p.hp+Math.max(0,delta),1,p.max)
+ }
+ pending=null;mode='play';p.inv=Math.max(p.inv,.62)
+ if(breaking){nextWave();breaking=false}
+}
+function worldScreen(){
+ box(0,0,1200,675,'#041e22e5')
+ for(let n=0;n<4;n++)ring(600,335,248+n*12,'#e0ce9017',1)
+ for(let j=0;j<18;j++){
+ let ang=j*TAU/18,q=at({x:600,y:335},ang,275)
+ line(q.x,q.y,q.x+9*C(ang),q.y+9*S(ang),'#ffe3a239')
+ }
+ 
+ if(mode=='decision'){
+ let {title,desc,opts,hint}=screenData
+ txt((w?'第 '+w+' 波':'初入仙途')+'   /   '+paths[path][0]+'   ·   '+realms[realm],600,73,19,cyan)
+ txt(title,600,146,44,paper);txt(desc,600,199,23,gold)
+ opts.forEach(([label,a,b,fn],i)=>{
+ let x=600-opts.length*183+8+i*366,y=256,k=[cyan,gold,'#efad9c'][i]
+ frameBox(x,y,350,238,k,grad(y,y+238,k+'26',ink))
+ txt('0'+(i+1),x+34,294,18,k)
+ txt(label,x+175,341,33,paper)
+ txt(a,x+175,398,Math.min(20,315/a.length),k)
+ txt(b,x+175,444,Math.min(18,315/b.length),white)
+ buttons.push({x,y,w:350,h:238,fn})
+ })
+ txt(hint,600,564,20,cyan);txt(run.sect==3?'宗门过失已达两次，你被逐出师门':'点选或按数字键决定',600,620,17,run.sect==3?pink:paper)
+ return
+ }
+ if(mode=='replace'){
+ txt('七卷已满 · 舍一留一',600,77,37,paper)
+ txt('新得 '+pending.c[0]+'    /    '+cardText(pending),600,129,23,colors[pending.tier])
+ txt('触碰旧功法将其替换，旧效果随之移除',600,171,18,cyan)
+ inventory(208,true)
+ button(380,557,200,58,'返回选卡',()=>mode='pick',paper,ink)
+ button(620,557,200,58,'舍弃新卡  8',()=>equip(7),gold,red)
+ return
+ }
+ let r=run,gate=w%5==0,extra=gate?Math.max(0,Math.ceil((1-r.qi/costs[realm])/.035-1e-9)):0
+ txt('第 '+w+' 波后  /  '+lands[realm]+'行营',45,61,31,paper,'left')
+ txt(qiText()+'     气血 '+Math.ceil(p.hp)+' / '+p.max,1150,56,21,cyan,'right')
+ txt('药草 '+r.herb+'      玄铁 '+r.ore+'      灵髓 '+r.jade,578,55,21,gold)
+ line(43,82,1157,82,'#d9cb8e66')
+ let item=(x,y,s,ok,fn)=>{button(x,y,312,45,s,ok?fn:()=>{},ok?paper:'#819791',ok?'#215056':'#142f32',18)}
+ let column=(i,title)=>{
+ let x=42+375*i;frameBox(x,107,365,335,'#678781','#0b3036e6');txt(title,x+182,155,25,gold);return x+26}
+ let x=column(0,'丹炉与器坊')
+ item(x,181,'回春丹  ·  2 草回复至多 35',r.herb>=2&&p.hp<p.max,()=>{r.herb-=2;heal(35);note('回春丹已服，疗效受环境及命格影响')})
+ item(x,241,'聚灵丹  ·  3 草补足门槛的 12%',realm<3&&r.qi<costs[realm]&&r.herb>=3,()=>{r.herb-=3;r.qi+=costs[realm]*.12;note('聚灵丹炼成，修为提升')})
+ item(x,301,'护心镜  ·  4 铁减伤 4%   '+r.armor+'/3',r.armor<3&&r.ore>=4,()=>{r.ore-=4;r.armor++;note('护心镜已装备，本局减伤 '+r.armor*4+'%')})
+ txt('炼成即用  ·  灰色项目暂不可用',x+156,401,17,cyan)
+ x=column(1,'命器 · '+r.rank+' 阶    煞气 '+r.heat+'/4')
+ item(x,181,'温养  ·  3 铁升 1 阶，降煞 1',r.ore>=3&&r.rank<8,()=>feed(false))
+ item(x,241,'猛炼  ·  1 髓升 2 阶，加煞 2',r.jade>0&&r.rank<8,()=>feed(true))
+ txt('每阶增伤 3%   ·   最高八阶',x+156,322,17,paper)
+ txt('猛炼满煞失血 20，承伤 +4%',x+156,356,17,pink)
+ txt('剑灵自行择性，覆盖旧属性',x+156,384,17,pink)
+ txt(weaponText(),x+156,419,16,cyan)
+ x=column(2,sects[r.sect]+'    /    白泽'+(r.pet?' '+r.pet+' 饱食':'已离去'))
+ item(x,181,'喂养  ·  2 草加 2 饱食与 1 羁绊',r.pet>0&&r.herb>=2&&r.pet<5,()=>{r.herb-=2;r.pet=Math.min(5,r.pet+2);r.bond=Math.min(4,r.bond+1);note('白泽每 3.8 秒震击周围敌人，羁绊上限 4')})
+ txt('首领后饱食 −1，归零离去  ·  羁绊 '+r.bond,x+156,255,16,cyan)
+ let available=r.sect>0&&r.sect<3&&!r.task&&w<19
+ item(x,277,r.task?'功绩 '+(run.credit-r.task.base)+' / '+r.task.target+'  ·  备 2 '+r.task.item:available?'接宗门委托  ·  赏 2 灵髓':'暂无委托',available,contract)
+ txt('下次奇遇交差，失约两次逐出',x+156,362,17,paper)
+ txt(r.sect==3?'已失去宗门加持':r.sect?'过失 '+r.blame+' / 2    ·    供品或被同门加码':'自在散修，无师门牵挂',x+156,401,16,pink)
+ txt(r.notes[0]||'每波获得药草与玄铁，每境第四、五波额外获得灵髓',600,481,19,gold)
+ txt(gate?'基础 '+(5+realm*2)+' 轮劫雷    ·    缺修为追加 '+extra+' 轮，每轮补 3.5%    ·    只可闪避':'秘境 · '+laws[law()][0]+'    '+laws[law()][1],600,522,19,cyan)
+ if(traderHere())button(45,561,280,68,'流浪商人   ·   '+r.gold+' 金',openTrader,gold,ink,21)
+ else {coin(104,596,14);txt('持有 '+r.gold+' 金币',132,604,21,gold,'left')}
+ if(w===19)button(868,561,290,68,run.director.blocks?'祈福完成 · 挡伤两次':'祈福 90 金 · 挡伤两次',blessing,run.gold>=90&&!run.director.blocks?gold:'#849f99',ink,19)
+ button(354,561,492,68,gate?'踏入雷海  ·  移动躲避红圈':'启程  ·  第 '+(w+1)+' 波',()=>gate?beginTrial():nextWave(),paper,red,24)
+}
+function inventory(y,editable){
+ p.history.forEach((h,i)=>{
+ let x=43+i%4*282,yy=y+Math.floor(i/4)*131,k=colors[h.tier]
+ frameBox(x,yy,266,122,k,'#0d3237')
+ txt((i+1)+'   '+h.c[0],x+133,yy+41,22,k)
+ let lines=cardText(h).split('，')
+ lines.forEach((s,j)=>txt(s,x+133,yy+77+j*24,Math.min(17,244/s.length),paper))
+ if(h.group==4)txt('门',x+241,yy+32,16,gold)
+ if(editable)buttons.push({x,y:yy,w:266,h:122,fn:()=>equip(i)})
+ })
+}
+function details(){
+ let r=run
+ txt(({pause:'静修',lost:trial?'渡劫失败':'道陨云海',won:'四境圆满 · 叩开天门'})[mode]+'   /   '+paths[path][0]+' · '+realms[realm],600,58,32,paper)
+ txt('第 '+w+' 波    斩妖 '+kills+'    功绩 '+r.credit+'    '+qiText()+'     '+roots[r.root][0]+'    '+sects[r.sect]+'    命器 '+r.rank+' 阶    功法 '+p.history.length+'/7',600,103,20,gold)
+ inventory(131,false)
+ if(!p.history.length)txt('拾取经验升级，最多携带七卷功法',600,270,23,cyan)
+ txt(laws[law()][0]+'  ·  '+laws[law()][1]+'      /      '+weaponText(),600,425,19,cyan)
+ txt('金币 '+r.gold+'  /  累计 '+r.earned+'    ·    经验 '+r.totalXP+'    ·    普通 '+r.kinds.normal+'    精英 '+r.kinds.elite+'    首领 '+r.kinds.boss,600,400,17,gold)
+ txt('护心镜减伤 '+r.armor*4+'%     额外反噬承伤 '+r.scar+'%     白泽'+(r.pet?'饱食 '+r.pet:'已离去')+'     药草 '+r.herb+'     玄铁 '+r.ore+'     灵髓 '+r.jade,600,461,18,paper)
+ let gear=Object.entries(r.inventory).filter(([id,n])=>n>0).map(([id,n])=>itemName(id)+(id=='shield'?' ×'+n:id=='shell'?' 减伤'+n+'%':' +'+n+'%')).join('    ')
+ if(canRescue())button(373,482,454,54,'R   花 '+market.rescue.price+' 金币续命，恢复 35% 气血',rescue,gold,ink,21)
+ else if(gear&&mode=='pause')txt(gear,600,508,Math.min(17,1030/gear.length),gold)
+ else txt(mode=='pause'?'空格闪避   ·   E '+paths[path][3]+'   ·   '+roots[r.root][1]:w<3?'第三波起可转世继承少量气血和天赋':'转世后气血上限累计 +'+Math.min(10,oldLife.hp+2)+'，继承天赋 '+traits[1+path%3]+'   ·   '+(storeOK?'保存在本机浏览器':'本次打开有效'),600,507,18,gold)
+ if(mode=='pause'){
+ const hints=cfg.affixes.filter(a=>foes.some(e=>e.aff===a.name)).map(a=>a.name+' · '+a.counter)
+ txt(hints.length?hints.join('     '):'功绩随斩妖获得，计入宗门委托、铁骨与血丹共生',600,537,16,cyan)
+ }
+ button(295,554,275,68,mode=='pause'?'继续修行':w>=3?'转世重修':'再战一局',()=>mode=='pause'?pause():reincarnate(true),paper,red)
+ button(630,554,275,68,mode=='pause'?'弃局回山':'回到首页',()=>mode=='pause'?mode='home':reincarnate(false))
+}
+function worldHUD(){
+ if(run.until>time)txt(run.message,600,213,20,cyan)
+ else if(w==1&&time<4&&p.level==1)txt(roots[run.root][0]+'   ·   木剑向前横扫，累计 108 经验首次升级',600,204,20,cyan)
+ if(run.rank){
+ let k=[gold,pink,cyan,'#cac1ff'][run.will]
+ for(let j=0;j<run.rank;j++){
+ let a=j*TAU/8-time*.56
+ ring(p.x,p.y,26,k,2.5,a,a+.28)
+ }
+ }
+ if(run.pet){
+ let q=at(p,time*2.1,48)
+ dot(q.x,q.y,14,'#79f4db44');dot(q.x,q.y,8,paper)
+ for(let i of [-1,1]){poly(paper,q.x+i*3,q.y-6,q.x+i*9,q.y-12,q.x+i*7,q.y);dot(q.x+i*3,q.y,1.4,ink)}
+ }
+ if(trial){
+ for(let b of trial.bolts){dot(b.x,b.y,b.r,'#d73e4766');ring(b.x,b.y,b.r,pink,3);ring(b.x,b.y,b.r*clamp(1-b.life/(.82-realm*.035),0,1),gold,4)}
+ txt('天劫  '+Math.min(trial.cast,trial.total)+' / '+trial.total+(trial.extra?'   追加 '+trial.extra:'')+'     '+qiText()+'    ·    躲开红圈',600,124,24,gold)
+ }else{
+ txt(qiText(),22,98,17,cyan,'left')
+ coin(193,92,10);txt(run.gold+' 金',212,98,17,gold,'left')
+ if(owned('shield'))txt('金刚符 ×'+owned('shield'),22,125,16,gold,'left')
+ txt(laws[law()][0]+'  ·  妖力 ×'+difficulty().toFixed(2),1178,98,17,gold,'right')
+ if(p.banner>0&&w%5==1&&w>1&&!(run.until>time))txt(laws[law()][1],600,201,19,cyan)
+ }
+}
+
+function heal(n){p.hp=Math.min(p.max,p.hp+n*(law()==2?.8:1)*(run.root==2?.85:1)*(run.will==3?.8:1))}
+function start(){
+ path=FREE;realm=0;w=time=kills=seq=0;let hp=paths[path][4]
+ p={x:600,y:365,a:0,hp,max:hp,level:1,xp:0,mods:{},history:[],inv:1,dash:0,dc:0,cd:0,sc:0,buff:0,stack:0,blood:0,guard:false,combo:0,swing:0,charge:0,rot:0,hits:0,volley:0,fireCD:0}
+ foes=[];loot=[];fx=[];breaking=false;resetInput();destiny()
+}
+function need(){return D.need(p.level)}
+function nextWave(){
+ w++
+ if(w==3){sealedRoot=null;try{localStorage.removeItem('yunhai.root')}catch{}}
+ let d=run.director;d.shop=null
+ wave=D.enemies(d,cfg.waves[w-1]);wave.paid=[false,false];wave.wardQueue=[];wave.birth=time;wave.safe=0
+ spawnR=D.rng(d.seed,97,w);edges=[];alarms=[];run.slow=0
+ left=wave.escort.length;spawnCD=wave.bonus?1.5:0
+ rest=-1;shots=[];zones=[];mode='play';p.inv=1;p.sc=0;p.dc=0;p.banner=wave.bonus?2.5:1.7;p.volley=0
+ if(wave.boss)spawn(null)
+}
+function effect(q,k,r,d=.28,type='ring',a=0,span=TAU){
+ fx.push({x:q.x,y:q.y,k,r,d,t:d,type,a,span})
+}
+function damage(){
+ let r=run,boost=owned('edge')+(w%5==0?owned('bless'):0)+val('power')+val('edge')+r.rank*3+(r.root==3?16:r.root==2?9:0)+(r.sect==1?6:0)+(r.will==1?10:0)+(law()==1&&path<3?12:0)+(oldLife.trait==2?3:0)
+ return (1+realm*.31+(p.level-1)*cfg.level.damage)*(1+boost/100)*(1+p.stack*(.07+val('dose')/100))
+}
+function hit(e,n,knock=0,proc=true){
+ if(e.hp<=0||e.shield)return
+ if(e.block>0&&Math.cos(angle(e,p)-e.face)>.6428)n*=.6
+ if(e.barrier>0){let absorb=Math.min(e.barrier,n*damage());e.barrier-=absorb;n-=absorb/damage();if(n<.001)return}
+ if(e.aff=='刚体'&&e.stun<=0)knock*=.3
+ const before=e.hp;n*=damage();if(e.b==4&&path==0&&time-e.lastSword<.035)n*=.46;if(path==0)e.lastSword=time;e.hp-=n;e.flash=.09
+ if(e.b==4){
+ let stages=cfg.bosses[realm].phases,gate=e.max*(1-(e.phase+1)/stages)
+ if(e.phase<stages-1&&e.hp<=gate){
+ e.phase++;e.hp=gate;e.shield=true;e.wind=e.rush=0;e.cd=.21
+ effect(e,gold,122,.6)
+ const n=wave.boss.wards/(stages-1)
+ for(let j=0;j<n;j++)wave.wardQueue.push({data:wave.wards.shift(),hp:Math.round(e.max*.044)})
+ tone(216,.43)
+ }
+ }
+ if(n>20&&(!e.label||time>e.label)){
+ effect(e,gold,Math.round(n),.43,'number');e.label=time+.24
+ }
+ if(knock&&e.b<4){let q=at(e,angle(p,e),knock);e.x=clamp(q.x,10,1190);e.y=clamp(q.y,85,658)}
+ if(proc){
+ if(path==6&&!e.noGain&&time>=e.sip){heal((before-Math.max(0,e.hp))*val('leech')/100);e.sip=time+.25}
+ if(path==5&&!e.noGain&&time>=e.sip){e.sip=time+.25;p.blood+=5+val('drink');if(p.blood>=50){p.blood-=50;heal(9);effect(p,pink,46)}}
+ if(val('storm')&&++p.hits%4==0)blast(e,78,val('storm'),gold,true)
+ }
+ if(e.hp<=0&&!e.dead){
+ e.dead=true;effect(e,e.k,e.r*1.7,.24,'burst')
+ if(e.child)return
+ kills++;if(time-seq>.11){tone(176,.085);seq=time}
+ if(e.ticks>0){zone(e,103+val('field'),(49+val('lightning'))/Math.sqrt(1+val('bolts')*.55),e.ticks*.17-.01,.17,gold);e.ticks=0}
+ lootFor(e)
+ if(e.aff=='余烬')warn(e,82,1.1,'爆',e.contact*.8)
+ if(e.aff=='裂生')warn(e,48,.9,'裂',0,e)
+ }
+}
+function blast(q,r,n,k,bolt=false){
+ effect(q,k,r,.32,bolt?'bolt':'ring')
+ for(let e of foes)if(dist(q,e)<r+e.r)hit(e,n,0,false)
+}
+function slash(r,spread,n,k,a=p.a){
+ effect(p,k,r,.19,'slash',a,spread)
+ for(let e of foes)if(e.hp>0&&!e.shield&&dist(p,e)<r+e.r&&((path!=FREE&&dist(p,e)<e.r+14)||Math.abs(wrap(angle(p,e)-a))<spread/2)){
+ 
+ hit(e,n+p.max*val('body')/100,path==FREE?wood.knock:12)
+ }
+}
+function hurt(n){
+ if(p.inv>0||p.dash>0||mode!='play')return
+ let r=run
+ if(owned('shield')>0){r.inventory.shield--;p.inv=.83;effect(p,gold,58);tone(700);return}
+ p.hp-=n*difficulty()*(1+(r.scar+(r.root==3?15:0)+(r.will==1?12:0))/100)*(1-r.armor*.04-(r.will==2?.1:0)-owned('shell')/100)*(p.guard?.54:path==6?.84:1);p.inv=.83;p.red=.18;tone(110,.21)
+ if(path==6)blast(p,137,24+p.max*val('thorns')/100,gold)
+ if(p.hp<=0&&owned('talisman')){
+ p.hp=Math.ceil(p.max*owned('talisman')/100);p.inv=1.65;r.inventory.talisman=0
+ r.message='替身纸人已燃 · 保住性命';r.until=time+1.5;return
+ }
+ if(p.hp<=0){p.hp=0;mode='lost';resetInput();lock=performance.now()+380}
+}
+function zone(q,r,n,t,step,k){zones.push({x:q.x,y:q.y,r,n,t,step,cd:0,k})}
+function dash(){
+ if(p.dc>0)return
+ let [x,y]=movement()
+ p.da=H(x,y)>.1?Math.atan2(y,x):p.a;p.dash=.16;p.dc=1.65*(1-val('dash')/100);p.inv=Math.max(.34+val('veil'),p.inv)
+ if(!trial&&val('wake'))zone(p,100,21,val('wake'),.46,gold)
+ tone(370,.16)
+}
+function skill(){
+ if(p.sc>0||trial)return
+ p.sc=[5,6,4.5,6,5,1.2,7,wood.skillCooldown][path]*(1-val('skill')/100)
+ heal(val('cure')+val('bloom'));tone(770,.26)
+ switch(path){
+ case FREE:effect(p,cyan,wood.skillRadius);for(let e of foes)if(dist(p,e)<wood.skillRadius+e.r)hit(e,wood.skillDamage,wood.skillPush);break
+ case 0:p.volley=3;p.fireCD=0;break
+ case 1:p.buff=2.3;break
+ case 2:p.inv=Math.max(p.inv,.52);p.volley=3;p.fireCD=0;break
+ case 3:zone(at(p,p.a,130),158+val('field'),39,3.1,.5,gold);break
+ case 4:heal(19);p.stack=Math.min(5,p.stack+1);effect(p,cyan,66);break
+ case 5:p.guard=!p.guard;if(p.blood>=20){heal(12);p.blood-=20}effect(p,p.guard?cyan:pink,83);break
+ case 6:p.inv=Math.max(p.inv,2+val('armor'));blast(p,150,58,gold);break
+ }
+}
+function shoot(type,count,spread,n,speed){
+ for(let i=0;i<count;i++){
+ let a=p.a+(i-(count-1)/2)*spread
+ shots.push({x:p.x,y:p.y,type,a,n,speed,age:0,seen:new Set,back:type=='sword'&&R()<val('back')/100})
+ }}
+function attack(dt,moving){
+ let rate=1+(val('speed')+owned('speed'))/100+(run.will==3?.15:0)
+ if(p.volley>0&&(p.fireCD-=dt)<=0){
+ p.volley--;p.fireCD=.12
+ if(path==0)shoot('sword',7+val('multi'),.114,16,725)
+ else slash(159+val('reach'),3.7,37,gold)
+ }
+ if(path==1){
+ p.rot+=dt*rate*(p.buff>0?9:4.4)
+ let count=3+val('orbit')
+ for(let e of foes)if(e.hp>0){
+ let d=dist(p,e),diff=Math.abs(wrap((angle(p,e)-p.rot)*count))/count
+ if(d<79+e.r&&e.orb<=time&&(d<32+e.r||diff<.31+e.r/65)){
+ e.orb=time+.095/rate
+ hit(e,17*(d<38+e.r?1.45+val('close')/100:1)*(p.buff>0?1.5:1))
+ }}
+ return}
+ if(path==2&&moving)p.charge=Math.min(1,p.charge+dt*(1+val('charge')/100)*2.4)
+ if(p.cd>0)return
+ p.cd=[.205,0,.33,.83,.36,.28,.31,wood.interval][path]/rate
+ switch(path){
+ case FREE:
+ p.swing=.19;p.swipe=p.a;p.combo=1-p.combo
+ slash(wood.reach,wood.arc*Math.PI/180,wood.damage,'#ffcf87');break
+ case 0:shoot('sword',1+val('multi'),.099,14,740);break
+ case 2:p.combo=(p.combo+1)%3;slash(109+val('reach'),p.combo?3:5.6,(p.combo?25:68*(1+val('finisher')/100))*(1+p.charge*.65),p.combo?paper:gold);p.charge=0;break
+ case 3:shoot('seal',1,0,49,515);break
+ case 4:shoot('fire',1+val('fire'),.16,17,565);break
+ case 5:slash(p.guard?88:119,3.5,p.guard?17:32*(1+val('claws')/100),p.guard?cyan:pink);break
+ case 6:p.combo=(p.combo+1)%3;slash(p.combo?81:102,p.combo?2.8:4.6,(p.combo?26:42)*(1+val("fist")/100),gold);break
+ }
+}
+function spawn(data,wardHP=0,parent=null){
+ let boss=!data,id=boss?-1:data.id,b=boss?4:[1,0,0,2,1,3,2,1,0][id]
+ let spec=cfg.creatures[id],aff=data?.affix,x,y,side
+ if(parent){
+ let q=at(parent,spawnR()*TAU,35);x=clamp(q.x,20,1180);y=clamp(q.y,96,650)
+ }else{
+ for(let i=0;i<32;i++){
+ side=Math.floor(spawnR()*4)
+ if(edges.length>=2&&side===edges.at(-1)&&side===edges.at(-2))continue
+ x=side<2?(side?1175:25):25+spawnR()*1150
+ y=side<2?99+spawnR()*545:side==2?99:644
+ if(H(x-p.x,y-p.y)>=325)break
+ }
+ if(!x||H(x-p.x,y-p.y)<325){side=p.x>600?0:1;x=side?1175:25;y=365}
+ edges.push(side)
+ }
+ let hp=parent?Math.ceil(parent.max*.2):wardHP||Math.round(difficulty()*(law()==3?1.1:1)*(boss?wave.boss.hp:(16+2.55*w+.095*w*w)*spec.hp))
+ let contact=parent?parent.contact*.4:boss?23:(10+realm*2)*spec.damage
+ let speed=(boss?68+w*3.4:(75+w*3.4)*spec.speed)*(law()==1?1.08:1)
+ let k=boss?[gold,pink,'#8dcaff','#e7a6ff'][realm]:['#efac92',pink,'#a1caff','#dc9aff','#ff9b47','#ed9675','#ffcc66',gold,'#cf8fff'][id]
+ foes.push({x,y,b,id,data,aff,hp,max:hp,r:boss?43:[12,17,21,17,15,25,19,13,17][id],k,contact,speed,ward:id==6,child:!!parent,noGain:!!parent||id==7,
+ cd:boss?1.6:id==8?1.5:1+spawnR(),age:0,orb:0,flash:0,wind:0,rush:0,num:0,phase:0,shield:false,face:angle({x,y},p),
+ block:id==2?1:0,sip:0,stun:0,barrier:0,barrierEnd:0,nextAff:aff=='雷印'?6:8,hide:id==8,recover:0})
+}
+function warn(q,r,t,label,n,parent){
+ alarms.push({x:q.x,y:q.y,r,t,d:t,label,n,parent})
+}
+function spawnTick(dt){
+ if(rest>=0)return
+ let room=()=>cfg.limits.active[realm]-foes.filter(e=>e.b!=4&&e.hp>0).length
+ while(wave.wardQueue.length&&room()>0){
+ let m=wave.wardQueue.shift();spawn(m.data,m.hp)
+ }
+ if(left>0&&(spawnCD-=dt)<=0&&room()>0){
+ let batch=Math.min(left,room(),wave.tag=='金兽潮'?3:wave.tag=='群聚'?2:1)
+ for(let j=0;j<batch;j++){spawn(wave.escort[wave.escort.length-left]);left--}
+ spawnCD=cfg.limits.spacing[realm]
+ }
+ for(let q of alarms){
+ if((q.t-=dt)>0)continue
+ if(q.parent){
+ for(let j=0;j<2&&room()>0;j++)spawn({id:0},0,q.parent)
+ }else{
+ effect(q,pink,q.r,.28,q.label=='雷'?'bolt':'burst')
+ if(dist(p,q)<q.r)hurt(q.n)
+ }}
+ alarms=alarms.filter(q=>q.t>0)
+}
+function hostile(q,a,speed){shots.push({x:q.x,y:q.y,a,speed,type:'bad',age:0,n:q.b==4?11+realm*2:q.contact})}
+function mayStrike(){
+ return time>=wave.safe&&!foes.some(q=>q.b==4&&q.cd<.6)&&foes.filter(q=>q.b!=4&&(q.wind>0||q.rush>0)).length+alarms.filter(q=>q.label=='雷').length<cfg.limits.threat
+}
+function enemy(e,dt){
+ let d=dist(e,p),a=angle(e,p),boss=e.b==4,id=e.id
+ if(e.shield&&!wave.wardQueue.length&&!foes.some(q=>q.ward&&q.hp>0)){
+ e.shield=false;if(e.phase==1)payPhase(0)
+ effect(e,cyan,97,.4);tone(615,.23)
+ }
+ e.age+=dt;e.flash-=dt;e.cd-=dt;e.stun-=dt;e.recover-=dt
+ if(e.child&&e.age>=6){e.hp=0;return}
+ if(e.aff=='寒霜'&&d<95)run.slow=time+.4
+ if(e.aff=='狂暴'&&!e.enrage&&e.hp<.45*e.max){e.enrage=time+.7;effect(e,pink,67,.7)}
+ if(e.aff=='灵障'){
+ if(e.age>=e.nextAff){e.nextAff+=8;e.barrier=.12*e.max;e.barrierEnd=time+2}
+ if(time>=e.barrierEnd)e.barrier=0
+ }
+ if(e.aff=='雷印'&&e.age>=e.nextAff&&!e.wind&&!e.rush&&mayStrike()){warn(p,65,1,'雷',e.contact*.9);e.nextAff+=6}
+ if(id==2){
+ e.block-=dt
+ if(e.block>=0){e.face+=clamp(wrap(a-e.face),-dt*2.3,dt*2.3);e.block=1}
+ else if(e.block<=-1.2)e.block=1
+ }
+ if(e.wind>0){
+ e.wind-=dt
+ if(e.wind<=0){
+ if(e.action==0)e.rush=.39
+ if(e.action==1){let n=10+realm*3;for(let i=0;i<n;i++)hostile(e,e.aim+i*TAU/n,160+realm*15)}
+ if(e.action==2)for(let q of e.marks){effect(q,pink,80,.34,'bolt');if(dist(q,p)<88)hurt(23)}
+ if(e.action==3)for(let j=-2;j<=2;j++)hostile(e,e.aim+j*.21,290)
+ if(e.action==4)hostile(e,e.aim,177+w*3)
+ }
+ }else if(e.rush>0){
+ e.rush-=dt;e.x+=C(e.aim)*dt*850;e.y+=S(e.aim)*dt*850
+ if(e.x<=e.r||e.y<=73+e.r||e.x>=1200-e.r||e.y>=675-e.r){
+ e.rush=0;if(e.aff=='刚体'){e.stun=2;effect(e,gold,57)}
+ }
+ if(e.rush<=0&&id==8)e.recover=1.2
+ }else if(e.recover<=0){
+ let v=e.speed*dt
+ if(e.enrage&&time>=e.enrage&&time<e.enrage+4)v*=1.25
+ if((id==3||e.ward)&&d<247||e.shield||boss&&realm==1&&d<202)v=0
+ if(id==7){if(e.age<6)a+=d<165?1.67:.82;else v*=.33}
+ if(id==8&&e.age>=1.5)e.hide=false
+ if(id==8&&d<180)v=0
+ e.x+=C(a)*v;e.y+=S(a)*v
+ if(e.cd<=0){
+ if(boss){
+ let patterns=[[0,0,1],[1,3,1],[2,0,2,1],[0,2,1,3,2]][realm]
+ e.action=patterns[e.num++%patterns.length]
+ if(e.shield&&e.action==0)e.action=1;e.wind=.72;e.aim=a;e.cd=e.hp<e.max*.5?1.64:2.2
+ wave.safe=time+1.32
+ e.marks=[{x:p.x,y:p.y},at(p,a+1.57,156),at(p,a-1.57,156)]
+ }else if((id==3||id==4||id==5||id==6||id==8)&&mayStrike()){
+ e.hide=false;e.aim=a;e.action=id==3||e.ward?4:0
+ e.wind=e.action==4?.65:id==8?.95:id==4?.8:.72
+ e.cd=e.action==4?2.55:4.3
+ }
+ }}
+ e.x=clamp(e.x,e.r,1200-e.r);e.y=clamp(e.y,73+e.r,675-e.r)
+ if(e.contact>0&&dist(e,p)<e.r+13&&(id!=8||e.rush>0)){
+ if(id==2&&e.block>0)e.block=-.001
+ hurt(e.contact)
+ }
+}
+
+function projectile(b,dt){
+ b.age+=dt
+ if(b.type=='sword'){
+ if(b.back&&!b.returning&&(b.age>.52||b.x<14||b.y<87||b.x>1186||b.y>660)){b.returning=true;b.seen.clear()}
+ if(b.returning){if(dist(p,b)<18){b.dead=true;return}b.a=angle(b,p)}
+ else if(val('home')&&b.age>.095){
+ let target,near=340
+ for(let e of foes)if(e.hp>0&&!e.shield&&!b.seen.has(e)&&dist(e,b)<near){target=e;near=dist(e,b)}
+ if(target){let limit=dt*val('home')*Math.PI/180;b.a+=clamp(wrap(angle(b,target)-b.a),-limit,limit)}
+ }}
+ b.x+=C(b.a)*b.speed*dt;b.y+=S(b.a)*b.speed*dt
+ if(b.type=='bad'){
+ if(path==1&&p.buff>0&&dist(p,b)<86)b.dead=true
+ else if(dist(p,b)<19){hurt(b.n);b.dead=true}
+ }else{
+ for(let e of foes)if(e.hp>0&&!e.shield&&!b.seen.has(e)&&dist(e,b)<e.r+9){
+ b.seen.add(e)
+ if(b.type=='seal'){if(!e.ticks)e.seal=.32;e.ticks=(e.ticks||0)+1+val('bolts');b.dead=true}
+ if(b.type=='fire'){blast(e,53,b.n/Math.sqrt(1+val('fire')*.5),paths[4][5]);zone(e,51,4/Math.sqrt(1+val('fire')),.86,.41,paths[4][5]);b.dead=true}
+ if(b.type=='sword'){
+ hit(e,b.n)
+ if(b.seen.size>val('pierce')){
+ if(b.back&&!b.returning){b.returning=true;b.seen.clear()}else b.dead=true
+ }}
+ if(b.dead||b.returning&&b.seen.size==0)break
+ }}
+ if(b.age>6||b.x<-15||b.x>1215||b.y<45||b.y>690)b.dead=true
+}
+function movement(){
+ let m=Object.values(sticks).find(s=>s.left)
+ return m?[m.dx,m.dy]:[+!!(keys.KeyD||keys.ArrowRight)-!!(keys.KeyA||keys.ArrowLeft),+!!(keys.KeyS||keys.ArrowDown)-!!(keys.KeyW||keys.ArrowUp)]
+}
+function tick(dt){
+ if(mode!='play')return
+ time+=dt
+ for(let k of ['inv','dc','cd','sc','dash','buff','banner','red','swing'])p[k]=(p[k]||0)-dt
+ let [u,v]=movement(),len=H(u,v),aim=Object.values(sticks).find(s=>!s.left)||mouse
+ if(aim&&aim.dx!==undefined&&H(aim.dx,aim.dy)>5)p.a=Math.atan2(aim.dy,aim.dx)
+ else if(aim&&aim.dx===undefined)p.a=angle(p,aim)
+ else if(len>.1)p.a=Math.atan2(v,u)
+ let speed=dt*248*(1+(val('move')+owned('wind'))/100+(run.root==1?.06:0)+(oldLife.trait==1?.03:0)-(run.will==2?.1:0))*(p.guard?.82:1)/Math.max(1,len)
+ if(time<run.slow)speed*=.82
+ if(p.dash>0){u=C(p.da);v=S(p.da);speed=dt*990;effect(p,cyan,19,.18)}
+ p.x=clamp(p.x+u*speed,19,1181);p.y=clamp(p.y+v*speed,96,651)
+ if(trial){thunder(dt);return}
+ if(run.pet&&rest<0&&(run.petCD-=dt)<=0){
+ run.petCD=3.8;blast(p,129,10+run.bond*5,cyan)
+ }
+ spawnTick(dt)
+ if(rest<0)attack(dt,len>.1)
+ for(let e of foes){
+ if(e.ticks>0&&(e.seal-=dt)<=0){e.ticks--;blast(e,103+val('field'),(49+val('lightning'))/Math.sqrt(1+val('bolts')*.55),gold,true);e.seal=.19}
+ if(e.hp<=0)continue
+ enemy(e,dt)
+ }
+ for(let b of shots)projectile(b,dt)
+ for(let q of zones){
+ q.t-=dt
+ if((q.cd-=dt)<=0){q.cd=q.step;blast(q,q.r,q.n,q.k,q.k==gold)}
+ }
+ zones=zones.filter(q=>q.t>0);shots=shots.filter(b=>!b.dead);foes=foes.filter(e=>e.hp>0)
+ for(let f of fx)f.t-=dt
+ fx=fx.filter(f=>f.t>0)
+ if(mode!='play')return
+ if(!left&&!foes.some(e=>!e.child)&&rest<0){
+ foes=[];alarms=[];if(wave.boss)payPhase(1);rest=1.45;shots=[];zones=[];heal(4+val('spring')+val('regen')+(run.sect==2?4:0)+(law()==3?5:0));tone(560,.25)}
+ for(let l of loot){
+ let d=dist(l,p)
+ if(rest>=0||d<131+val('pull')){let f=Math.min(1,dt*(rest>=0?1260:570)/(d||1));l.x+=(p.x-l.x)*f;l.y+=(p.y-l.y)*f}
+ if(dist(l,p)<24)collect(l)
+ }
+ loot=loot.filter(l=>!l.gone)
+ if(p.xp>=need()){p.xp-=need();p.level++;offer(false);return}
+ if(rest>=0&&!loot.length&&(rest-=dt)<=0){
+ aftermath()
+ }
+}
+function ring(x,y,r,k,width=2,a=0,b=TAU){
+ g.beginPath();g.arc(x,y,r,a,b);g.lineWidth=width;g.strokeStyle=k;g.stroke()
+}
+function frameBox(x,y,w,h,k=gold,fill='#0d2c30f5'){
+ box(x,y,w,h,fill);g.strokeStyle=k;g.lineWidth=1.3;g.strokeRect(x+.5,y+.5,w-1,h-1)
+ for(let i of [x,x+w])for(let j of [y,y+h])poly(k,i,j-4,i+4,j,i,j+4,i-4,j)
+}
+function button(x,y,w,h,s,fn,k=paper,fill='#13383c',z=23){
+ frameBox(x,y,w,h,k,fill);txt(s,x+w/2,y+h/2+z*.34,z,k);buttons.push({x,y,w,h,fn})
+}
+function utility(){
+ button(989,12,72,44,muted?'静音':'音效',()=>muted=!muted,paper,ink,17)
+ button(1071,12,55,44,'全屏',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})},paper,ink,17)
+ if(mode=='play')button(1136,12,52,44,'Ⅱ',pause,cyan,ink)
+}
+function intro(){
+ let l=g.createLinearGradient(0,0,790,0);l.addColorStop(0,'#08282dfc');l.addColorStop(1,'#08282d00');box(0,0,790,675,l)
+ let t=performance.now()/1000
+ for(let i=0;i<3;i++)ring(858,214,161+i*10,'#ffe2a389',1)
+ hero(848,269+6*S(t),0,5.4)
+ for(let i=0;i<5;i++)sword(753+i*47,471+S(t+i)*10,-1.24,1.7)
+ txt('青 云 录    /    万 象 妖 潮',89,156,23,gold,'left')
+ txt('剑入云海',78,286,114,paper,'left')
+ box(560,196,41,81,red);txt('渡',580,229,24);txt('劫',580,262,24)
+ txt('练气    ──    筑基    ──    金丹    ──    元婴',90,351,22,paper,'left')
+ button(90,409,282,72,'执 剑 入 山',start,paper,red,29)
+ txt('随机妖潮   ·   双栏行商   ·   精英异变',89,537,21,cyan,'left')
+ txt('移动定向   ·   按住鼠标或拖右屏瞄准   ·   空格闪避   ·   E 绝技',89,596,17,paper,'left')
+ utility()
+}
+function drawFoe(e){
+ let {x,y,r,b,k}=e
+ if(e.hide){dot(x,y,r,'#b880ff24');ring(x,y,r,'#d7a2ff65',1);return}
+ if(e.aff=='寒霜'){dot(x,y,95,'#84ceff1c');ring(x,y,95,'#84ceff88',2)}
+ if(e.enrage&&time<e.enrage+4){k='#ff4747';ring(x,y,r+13+4*S(time*23),pink,3)}
+ if(e.barrier>0)ring(x,y,r+12,cyan,5)
+ if(e.block>0)ring(x,y,r+6,cyan,5,e.face-.873,e.face+.873)
+ if(e.id==7)coin(x,y-25,8)
+ if(e.id==8)txt('影刃',x,y-25,15,k)
+ if(e.child)ring(x,y,r+3,'#ce97fe',2)
+ if(e.wind>0&&e.action==4){let q=at(e,e.aim,440);line(x,y,q.x,q.y,'#ffa69e95',2);ring(x,y,r+6,pink,2)}
+ if(e.wind>0){
+ let c='#ff684e'
+ if(e.action==0){let q=at(e,e.aim,335);line(x,y,q.x,q.y,c+'52',e.r*2);line(x,y,q.x,q.y,c,2)}
+ if(e.action==2)for(let q of e.marks){dot(q.x,q.y,80,c+'44');ring(q.x,q.y,80,c);ring(q.x,q.y,80*(1-e.wind/.73),gold)}
+ if(e.action==1||e.action==3){let n=e.action==1?10+realm*3:5
+ for(let i=0;i<n;i++){let q=at(e,e.aim+(e.action==1?i*TAU/n:(i-2)*.21),95);line(x,y,q.x,q.y,pink)}}
+ }
+ g.save();g.translate(x,y);g.scale(r,r)
+ k=e.flash>0?white:k
+ dot(0,0,1,'#240f22')
+ for(let i of [-1,1]){g.save();g.scale(i,1)
+ poly(k,.04,-.62,.55,-.54,1.05,-1.34,.89,-.12,.43,.68,0,1,0,.4)
+ poly(ink,.1,.08,.81,-.26,.48,.21,.26);dot(.42,.06,.09,paper)
+ if(b==4||b==3)poly(gold,.34,-.6,.4,-1.3,.8,-1.8,.58,-1.04,.66,-.52)
+ if(b==2)poly(k,.7,-.6,1.45,-.36,1,.28,1.32,.63,.69,.4)
+ if(b==4)for(let j=0;j<=realm;j++){g.rotate(.42);poly(k,.75,.14,1.74,.23,1.19,.46,.65,.42)}
+ g.restore()}
+ poly(gold,0,-.85,.13,-.45,0,-.21,-.13,-.45);g.restore()
+ if(e.shield){dot(x,y,r+12,'#80f7ff44');ring(x,y,r+13,cyan,4)}
+ if(b==3){ring(x,y,r+7,'#ff9a54',2);txt(e.stun>0?'破甲':e.aff||'精英',x,y-r-10,16,'#ffb97d')}
+ if(e.ward){ring(x,y,r+7,gold,2);txt('护法',x,y-r-10,16,gold)}
+ if(e.ticks>0){box(x-9,y-33,18,25,gold);txt('雷',x,y-14,15,ink)}
+ if(e.hp<e.max){box(x-r,y+r+6,2*r,4,ink);box(x-r,y+r+6,2*r*e.hp/e.max,4,e.k)}
+}
+function drawFX(f){
+ let {x,y,k,r,t,d,a,span,type}=f,m=t/d
+ g.save();g.globalAlpha=m
+ if(type=='number')txt(r,x,y-17-(1-m)*40,16,k)
+ else if(type=='slash'){
+ ring(x,y,r*(1-.27*m),k,8*m,a-span/2,a+span/2);ring(x,y,r*.8,k,2,a-span/2,a+span/2)
+ if(path==2)sword(x+C(a+span*(.5-m))*r*.72,y+S(a+span*(.5-m))*r*.72,a+span*(.5-m),1.55)
+ if(path==6){
+ let q=at(f,a,r*.72)
+ line(x,y,q.x,q.y,'#dea45a',11)
+ if(span>4){line(q.x,q.y,q.x+C(a+.9)*22,q.y+S(a+.9)*22,paper,9)}
+ else {dot(q.x,q.y,13,gold);for(let i=-1;i<3;i++)dot(q.x+C(a)*8+S(a)*i*5,q.y+S(a)*8-C(a)*i*5,3,paper)}
+ }
+ }else if(type=='burst'){
+ for(let i=0;i<10;i++){let q=at(f,i*.628,r*(1-m));dot(q.x,q.y,4*m,k)}
+ }else{
+ if(type=='bolt'){line(x,y,x-15,y-55,k,6);line(x-15,y-55,x+9,y-66,white,4);line(x+9,y-66,x,y-159,k,5)}
+ ring(x,y,r*(1-.65*m),k,4);dot(x,y,r,k+'19')
+ }
+ g.restore()
+}
+function field(){
+ box(0,0,1200,675,['#06262bcb','#341b21ce','#0f2039d3','#231a35cf'][realm])
+ for(let j=0;j<3;j++)ring(600,373,211+j*15,'#fbd7a01a',1.6)
+ for(let i=0;i<12;i++){let q=at({x:600,y:373},i*TAU/12,226);txt('乾坤震巽坎离艮兑天地玄黄'[i],q.x,q.y+8,22,'#fbd7a030')}
+ for(let q of zones){dot(q.x,q.y,q.r,q.k+'22');ring(q.x,q.y,q.r,q.k);ring(q.x,q.y,q.r*.85,q.k,1)}
+ for(let {x,y,kind} of loot){
+ let k=kind=='normal'?cyan:kind=='elite'?'#ff9d61':gold
+ dot(x,y,11,k+'33');poly(k,x,y-8,x+5,y,x,y+8,x-5,y);line(x,y-6,x,y+3,white,1);coin(x+8,y+4,kind=='normal'?4:7)
+ }
+ for(let q of alarms){
+ let k=q.parent?'#d493ff':q.label=='雷'?'#fff6da':'#ff8455'
+ dot(q.x,q.y,q.r,k+'36');ring(q.x,q.y,q.r,k,2);ring(q.x,q.y,q.r*(1-q.t/q.d),k,3);txt(q.label,q.x,q.y+7,20,k)
+ }
+ let lord=foes.find(e=>e.shield)
+ if(lord)for(let h of foes)if(h.ward)line(lord.x,lord.y,h.x,h.y,'#ffe59c88',2)
+ for(let e of foes)drawFoe(e)
+ for(let b of shots){
+ let {x,y}=b
+ if(b.type=='sword')sword(x,y,b.a,.88)
+ if(b.type=='bad'){dot(x,y,10,red);dot(x,y,7,pink);dot(x,y,4,gold)}
+ if(b.type=='fire'){dot(x,y,10,'#ccff7955');dot(x,y,6,'#b7ef8d')}
+ if(b.type=='seal'){box(x-9,y-14,18,28,gold);txt('雷',x,y+6,16,red)}
+ }
+ let {x,y,a}=p,k=paths[path][5]
+ if(p.inv>0||p.guard)ring(x,y,30,cyan,3)
+ if(path==1){
+ let n=3+val('orbit')
+ ring(x,y,62,cyan+'55')
+ for(let i=0;i<n;i++){let b=p.rot+i*TAU/n,q=at(p,b,57);sword(q.x,q.y,b,1.2)}
+ }
+ if(path==2){ring(x,y,31,gold,3,-1.57,-1.57+p.charge*TAU);let q=at(p,a+2.6,40);sword(q.x,q.y,a+2.6,1.5)}
+ if(path==4)for(let i=0;i<p.stack;i++){let q=at(p,time*2+i*TAU/p.stack,36);dot(q.x,q.y,4,k)}
+ if(path==5){
+ if(p.guard){dot(x,y,27,'#6de9de66');for(let j=0;j<6;j++){let q=at(p,j*TAU/6,17);ring(q.x,q.y,9,cyan,1)}}
+ else for(let i of [-1,1])poly(pink,x+5*i,y-13,x+18*i,y-33,x+15*i,y-5)
+ }
+ hero(x,y,a,path==6?1.38:1.13)
+ if(path==FREE){
+ let t=Math.max(0,p.swing/.19),v=(p.combo?1:-1)*wood.arc*Math.PI/360
+ let ang=t>0?p.swipe+v*(1-2*t):a+v*.61
+ woodBlade(x,y,ang,t>0?1:.77)
+ }
+ g.save();g.translate(x,y);g.rotate(a);poly(k,49,0,31,-8,36,0,31,8);g.restore()
+ for(let f of fx)drawFX(f)
+ if(p.red>0)box(0,0,1200,675,'#ff392832')
+ for(let s of Object.values(sticks)){dot(s.x,s.y,60,'#ffffff26');let f=44/Math.max(44,H(s.dx,s.dy));dot(s.x+s.dx*f,s.y+s.dy*f,22,cyan)}
+ box(0,0,1200,70,'#082429fa')
+ txt(paths[path][0]+' · '+realms[realm],23,28,20,k,'left')
+ txt('气血 '+Math.ceil(p.hp)+' / '+p.max,23,55,16,paper,'left')
+ box(168,18,156,10,'#485754');box(168,18,156*p.hp/p.max,10,pink)
+ txt('经验 '+p.xp+' / '+need()+'   Lv.'+p.level,168,53,16,cyan,'left')
+ box(0,66,1200,4,'#274349');box(0,66,1200*p.xp/need(),4,cyan)
+ txt(lands[realm]+'   ·   第 '+w+' / 20 波',512,30,23,paper)
+ txt(wave.tag+'   ·   余妖 '+(left+foes.length+wave.wardQueue.length+wave.wards.length)+'   /   已斩 '+kills,512,55,16,gold)
+ let status=['分光 '+(1+val('multi'))+' 剑','环剑 '+(3+val('orbit'))+' 柄','刀势 '+Math.floor(p.charge*100)+'%','雷击 ×'+(1+val('bolts')),'丹劲 '+p.stack+' / 5',(p.guard?'玄龟':'血狼')+' '+p.blood+'/50','反击 '+Math.round(24+p.max*val('thorns')/100),'木剑'][path]
+ txt(status,726,42,18,k)
+ let label=path==5?(p.guard?'化狼':'化龟'):paths[path][2]
+ for(let [cx,s,cd,key] of [[853,label,p.sc,'E'],[942,'闪避',p.dc,'空格']]){
+ txt(s+' '+key,cx,27,16,paper);txt(trial&&key=='E'?'封印':cd>0?cd.toFixed(1)+'s':'就绪',cx,52,17,cd>0?gold:cyan)
+ }
+ let boss=foes.find(e=>e.b==4)
+ if(boss){frameBox(419,78,362,30,pink);box(420,79,360*boss.hp/boss.max,28,'#97372e');txt(boss.shield?'击破金环护法 · 解除妖王护盾':cfg.bosses[realm].name+'   '+Math.ceil(boss.hp)+'   ·   '+(boss.phase+1)+' / '+(realm+2),600,100,19)}
+ worldHUD()
+ if(wave.bonus&&p.banner>0&&rest<0)txt(wave.tag=='金兽潮'?'金兽潮  ·  六秒后减速，额外 25 金':'夜袭  ·  留意紫影，闪开突刺，额外 10 金',600,198,20,gold)
+ if(rest>=0||p.banner>0)txt(rest>=0?'妖潮已退 · 经验与金币归聚':w%5==0?'守关 · '+cfg.bosses[realm].name:lands[realm]+' · 第 '+w+' 波',600,162,28,gold)
+ if(touch)for(let [x,y,s,cd,fn] of [[1090,568,'闪避',p.dc,dash],[923,593,label,p.sc,skill]]){
+ if(trial&&fn==skill)continue;dot(x,y,52,'#062329ab');ring(x,y,51,cd>0?'#bbbbbbaa':gold,3);txt(cd>0?cd.toFixed(1):s,x,y+9,25)
+ buttons.push({x:x-54,y:y-54,w:108,h:108,fn})}
+ utility()
+}
+function renderHand(){
+ const r=run,identity=(path==FREE?'未定流派':paths[path][0])+'   /   '+sects[r.sect]
+ txt(breaking?'破境 · '+realms[realm]:'参悟机缘  ·  第 '+p.level+' 级',600,83,40,paper)
+ txt(identity+'     ·     已装备 '+p.history.length+' / 7 卷',600,129,21,cyan)
+ let hint=r.first?'首悟只给一份流派传承。选通用功法可保留木剑，留待下次择道。':breaking?'恢复全满，气血上限 +12    ·    开启'+lands[realm]+'    ·    必得地品以上':path==FREE?'传承定流派，拜帖定门派，确认后本局生效    ·    均不占功法位':'本流派专属功法已解锁    ·    同名叠加，满七卷后需替换'
+ txt(hint,600,170,18,paper)
+ offers.forEach(({c,tier,n,group,id},i)=>{
+ let x=56+i*370,cx=x+174,manual=group==1,join=group==2
+ let k=manual?'#8ef5da':join?'#ffb28e':colors[tier]
+ frameBox(x,205,348,306,k,grad(205,511,k+'36','#0b282c'))
+ txt('0'+(i+1),x+31,238,15,k)
+ txt(manual?'〔 流派传承 〕':join?'〔 宗门拜帖 〕':'〔 '+ranks[tier]+' 〕',cx,255,21,k)
+ txt(manual?paths[id][0]+' · '+lineages[id]:join?sects[id]:c[0],cx,321,manual?30:35,paper)
+ let parts=manual?[paths[id][1],'E '+paths[id][2]+' · '+paths[id][3]]:join?[vows[id],path!=FREE?'保留当前流派，解锁宗门功法':id==1?'剑系与体修传承权重翻倍':'符修、丹修、妖修传承权重翻倍']:c[1].replace('@',n).split('，')
+ parts.forEach((s,j)=>txt(s,cx,375+j*31,Math.min(20,307/s.length),k))
+ line(x+58,435,x+290,435,k+'55',1)
+ let label=manual?'领悟即定流派':join?'接受即入门':group==4?sects[run.sect]+'专属':group==0?'通用功法':c[2].length>1?'融道功法':paths[path][0]+'专属'
+ txt(label,cx,478,18,white)
+ buttons.push({x,y:205,w:348,h:306,fn:()=>choose(i)})
+ })
+ let row=breaking?weightsWithoutFocus():weights()
+ if(!breaking&&r.activeFocus!=null)row[r.activeFocus]+=25
+ txt(r.first?'首悟限定    一张随机传承    /    两张不同通用功法':'基础权重   '+row.map((v,i)=>v?groupNames[i]+' '+v:'').filter(Boolean).join('    /    '),600,557,19,gold)
+ txt(r.first?'通用功法品质    凡 75%    灵 25%':breaking?'地品 80%   ·   天品 20%':'功法品质    凡 56%    灵 28%    地 12%    天 4%'+(r.activeFocus!=null?'     ·     '+groupNames[r.activeFocus]+'顿悟 +25 已计入':''),600,594,17,cyan)
+ txt('点选或按 1、2、3 确认',600,638,18,paper)
+}
+function overlay(){
+ box(0,0,1200,675,'#031b20ed')
+ if(mode=='pick')renderHand()
+ else details()
+}
+let touch=navigator.maxTouchPoints>0
+function draw(){
+ buttons=[];g.drawImage(bg,0,0)
+ if(mode=='market')drawMarket()
+ else if(['camp','decision','replace'].includes(mode))worldScreen()
+ else if(mode=='home')intro()
+ else{field();if(mode!='play'){buttons=[];overlay()}}
+}
+function resetInput(){keys={};sticks={};mouse=null}
+function pause(){resetInput();mode=mode=='pause'?'play':'pause'}
+function pos(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*675/r.height}}
+function sound(){try{ac??=new AudioContext();if(ac.state=='suspended')ac.resume()}catch{}}
+c.oncontextmenu=e=>e.preventDefault()
+c.onpointerdown=e=>{
+ sound();if(e.pointerType=='touch')touch=true
+ c.setPointerCapture(e.pointerId)
+ let {x,y}=pos(e)
+ if(performance.now()<lock)return
+ draw()
+ let b=buttons.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)
+ if(b){b.fn();return}
+ if(mode!='play')return
+ if(e.pointerType=='mouse'){mouse={x,y};p.a=angle(p,mouse)}
+ else sticks[e.pointerId]={x,y,left:x<600,dx:0,dy:0}
+}
+c.onpointermove=e=>{let q=pos(e),s=sticks[e.pointerId];if(s){s.dx=q.x-s.x;s.dy=q.y-s.y}else if(mouse&&e.pointerType=='mouse')mouse=q}
+c.onpointerup=c.onpointercancel=e=>{delete sticks[e.pointerId];if(e.pointerType=='mouse')mouse=null}
+onkeydown=e=>{
+ if(e.repeat)return
+ sound();keys[e.code]=true
+ if(mode=='market'){
+ if(performance.now()<lock)return
+ if(/^[1-2]$/.test(e.key))buy(+e.key-1)
+ if(e.code=='KeyR')restock()
+ if(e.code=='Enter'||e.code=='Escape')closeTrader()
+ return
+ }
+ if(mode=='home'&&e.code=='Enter')start()
+ else if(mode=='pick'&&/^[1-3]$/.test(e.key)&&performance.now()>lock)choose(+e.key-1)
+ else if(['KeyP','Escape'].includes(e.code)&&['play','pause'].includes(mode))pause()
+ else if(mode=='play'){
+ if(['Space','ShiftLeft','ShiftRight'].includes(e.code))dash()
+ if(e.code=='KeyE')skill()
+ }else if((mode=='lost'||mode=='won')&&e.code=='Enter')reincarnate(true)
+ else if(performance.now()>=lock){
+ if(mode=='lost'&&e.code=='KeyR')rescue()
+ if(mode=='decision'&&/^[1-3]$/.test(e.key))screenData.opts[+e.key-1]?.[3]()
+ if(mode=='replace'&&/^[1-8]$/.test(e.key))equip(+e.key-1)
+ if(mode=='camp'&&e.code=='KeyF')blessing()
+ if(mode=='camp'&&e.code=='Enter')w%5==0?beginTrial():nextWave()
+ }
+}
+onkeyup=e=>keys[e.code]=false
+onblur=()=>{if(mode=='play')pause();resetInput()}
+let last=0
+function frame(t){
+ let d=Math.min(.07,(t-last)/1000);last=t
+ while(d>0){let dt=Math.min(d,1/90);tick(dt);d-=dt}
+ draw();requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script></html>
